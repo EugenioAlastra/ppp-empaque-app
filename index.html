@@ -687,6 +687,138 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
 .sync-banner > span { flex: 1; display: inline-flex; align-items: center; gap: 8px; }
 .sync-banner .ic { width: 16px; height: 16px; }
 
+/* ---------- Plan · análisis de causa raíz en 6 pasos (formato planilla F-C-214.00) ---------- */
+.rca-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 12px; }
+.rca-bar select { background: var(--card3); border: 1px solid var(--line2); border-radius: 7px; padding: 6px 10px; }
+.rca-wide { width: min(calc(100vw - 32px), 1680px); margin-left: 50%; transform: translateX(-50%); }
+.rca-title { display: flex; align-items: center; gap: 10px; font-size: 19px; margin: 6px 0 12px; }
+.rca-title em { font-style: normal; font-size: 13px; color: var(--ink2); font-weight: 400; margin-left: 6px; }
+.rca-n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--yellow); color: #0B1A2B; font-weight: 700; font-size: 16px; }
+.rca-import { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--line2); border-radius: 8px; font-size: 13px; color: var(--ink2); }
+.rca-import select { background: var(--card3); border: 1px solid var(--line2); border-radius: 7px; padding: 5px 8px; color: var(--ink); }
+.rca-moved { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--line2); border-radius: 8px; margin-bottom: 12px; }
+.xl-sheet { background: #fff; color: #000; border-radius: 4px; padding: 14px; font: 12.5px/1.3 Arial, "Segoe UI", sans-serif; box-shadow: 0 8px 28px -14px rgba(0,0,0,.8); }
+.xl-sheet .hscroll + .hscroll { margin-top: 14px; }
+.xl { border-collapse: collapse; width: 100%; table-layout: fixed; color: #000; }
+.xl td, .xl th { border: 1px solid #000; padding: 0; vertical-align: middle; }
+.xl th { font-weight: 700; text-align: center; padding: 5px 4px; }
+.xl .b { font-weight: 700; }
+.xl-c, .xl-c .xl-in, .xl-c .xl-t { text-align: center; }
+.xl-sheet .xl-in, .xl-sheet input.xl-in, .xl-sheet select.xl-in, .xl-sheet textarea.xl-in { display: block; width: 100%; height: auto; min-height: 24px; border: 0; border-radius: 0; background: transparent; color: #000; font: inherit; padding: 4px 6px; resize: none; field-sizing: content; overflow: hidden; box-shadow: none; color-scheme: light; }
+.xl-sheet input.xl-in { text-align: center; }
+.xl-res input.xl-in { text-align: left; }
+.xl-sheet input[type=date]::-webkit-calendar-picker-indicator { filter: none; }
+textarea.xl-in { text-align: center; }
+.xl-in::placeholder { color: #A0A8B2; font-style: italic; }
+.xl-sheet .xl-in:focus { outline: 2px solid #1F6FD1; outline-offset: -2px; background: #F3F8FF; box-shadow: none; }
+.xl-sheet .xl-sel { appearance: none; text-align: center; text-align-last: center; cursor: pointer; font-weight: 700; padding: 4px 2px; }
+.xl-sel option { color: #000; background: #fff; }
+.xl-t { padding: 4px 6px; white-space: pre-wrap; text-align: center; min-height: 22px; }
+.muted-x { color: #6B7280; font-style: italic; padding: 6px 8px; text-align: center; }
+.xl-form { margin-bottom: 12px; }
+.xl-form td { text-align: center; padding: 3px 4px; }
+.xl-logo { background: #fff; } .xl-logo img { max-height: 54px; max-width: 90%; display: block; margin: 4px auto; }
+.xl-dark { background: #323E4F; color: #fff; letter-spacing: .5px; }
+.xl-grey { background: #F2F2F2; }
+.xl-navy { background: #0E2841; color: #fff; font-weight: 700; text-align: center; padding: 4px !important; }
+.xl-res { margin-bottom: 16px; }
+.xl-res td { padding: 0 4px; }
+.xl-sheet .xl-res .xl-in, .xl-res .xl-t { text-align: left; }
+.xl-lbl { font-style: italic; color: #1F4E79; font-size: 12px; }
+/* Espina de pescado */
+.fb { display: grid; grid-template-columns: repeat(3, minmax(210px, 1fr)) minmax(190px, .9fr); grid-template-rows: auto 34px auto; column-gap: 26px; min-width: 900px; padding: 4px 4px 8px; }
+.fb-box { display: grid; grid-template-columns: 1fr 34px; border: 0; }
+.fb-box > .fb-h { border: 2px solid #000; font: 700 17px/1.2 Arial, sans-serif; text-align: center; padding: 6px 4px; letter-spacing: .3px; }
+.fb-box.top > .fb-h { border-bottom-width: 2px; }
+.fb-box.bot > .fb-h { border-top-width: 2px; }
+.fb-r { position: relative; border-left: 2px solid #000; border-right: 2px solid #000; border-bottom: 1px solid #000; min-height: 28px; display: flex; align-items: center; }
+.fb-box.bot .fb-r:first-child { border-top: 2px solid #000; }
+.fb-box.top .fb-r:nth-last-child(2) { border-bottom: 2px solid #000; }
+.xl-sheet .fb-r .xl-in, .fb-r .xl-t { font-weight: 700; font-size: 12.5px; }
+.fb-x { position: absolute; right: 2px; top: 2px; border: 0; background: transparent; color: #9AA3AD; cursor: pointer; font-size: 14px; line-height: 1; padding: 2px 4px; opacity: 0; }
+.fb-r:hover .fb-x, .fb-r:focus-within .fb-x { opacity: 1; }
+.fb-x:hover { color: #C0392B; }
+.fb-ok { border: 0; background: transparent; font: italic 700 12px Arial, sans-serif; color: #000; cursor: pointer; padding: 0; min-height: 28px; }
+.fb-ok:not(.on):not(:disabled):hover::after { content: "OK"; color: #C6CCD3; }
+.fb-ok:disabled { cursor: default; }
+.fb-ok.none { cursor: default; }
+.fb-spine { position: relative; }
+.fb-spine::before { content: ""; position: absolute; left: 4%; right: -40px; top: 50%; border-top: 2px solid #1F4E79; }
+.fb-spine i { position: absolute; top: 0; bottom: 0; border-left: 2px solid #1F4E79; }
+.fb-head { display: grid; grid-template-rows: auto 1fr; }
+.fb-ph { background: #FF0000; color: #fff; border: 2px solid #000; font: 700 17px Arial, sans-serif; text-align: center; padding: 6px 4px; align-self: start; }
+.fb-hd { align-self: center; display: flex; align-items: center; justify-content: center; min-height: 170px; border: 2px solid #0E2841; border-left-width: 2px; border-radius: 0 50% 50% 0 / 0 50% 50% 0; padding: 14px 46px 14px 14px; margin: 10px 0; }
+.fb-hd span { font: 700 19px/1.2 Arial, sans-serif; text-align: center; text-transform: uppercase; overflow-wrap: anywhere; }
+.fb-hd em { font: italic 400 13px Arial, sans-serif; color: #8A939C; text-transform: none; }
+/* Cinco porqués */
+.xq-wrap { margin-bottom: 14px; }
+.xq { min-width: 860px; }
+.xq-br { background: #FFFF00; font-size: 17px; }
+.xq-c { background: #fff; font-size: 15px; padding: 6px !important; }
+.xq-h { background: #5F497A; color: #fff; }
+.xq-w { background: #F2F2F2; position: relative; }
+.xq-r { background: #fff; }
+.xl-sheet .xq-r .xl-in, .xq-r .xl-t { font-weight: 700; }
+.xq-add { display: block; margin: 0 auto 4px; border: 1px dashed #8A7AA6; background: #fff; color: #5F497A; border-radius: 4px; font-size: 11px; padding: 1px 6px; cursor: pointer; opacity: .45; }
+.xq-w:hover .xq-add, .xq-add:focus { opacity: 1; }
+/* Matriz de soluciones */
+.xs { min-width: 1180px; }
+.xs-none { border: 0 !important; background: transparent; }
+.xs-red { background: #953734; color: #fff; }
+.xs-blue { background: #366092; color: #fff; }
+.xs-h { background: #fff; }
+.xs-sc { background: #EEECE1; font-size: 11.5px; }
+.xs-br { text-align: center; font-weight: 700; padding: 4px !important; background: #fff; }
+.xs-p { font-weight: 700; color: #1F3FBF; text-align: center; padding: 4px 6px !important; font-size: 13.5px; }
+.xs-v { font-weight: 700; color: #1F3FBF; text-align: center; padding: 4px 6px !important; font-size: 11.5px; }
+.xl-sheet .xs td .xl-in, .xs td .xl-t { font-size: 11.5px; }
+.xs-n { text-align: center; position: relative; }
+.xl-sheet .xs-n .xl-sel, .xs-n .xl-t { font-size: 14px !important; font-weight: 700; }
+.xs-score { font-weight: 700; font-size: 14px; }
+.xs-act.si { background: #E2F4E4; } .xs-act.no { background: #FBE7E6; }
+.xs-x { position: absolute; right: -22px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: #9AA3AD; cursor: pointer; font-size: 15px; opacity: 0; }
+.xs tr:hover .xs-x, .xs-x:focus { opacity: 1; }
+.xs-x:hover { color: #C0392B; }
+.xs-pend td { background: #FAFAFA; }
+.xs .hscroll, .xl-sheet > .hscroll { padding-right: 24px; }
+/* Matriz de riesgos */
+.xr { min-width: 900px; }
+.xr th { background: #1F497D; color: #fff; padding: 10px 6px; }
+.xr-cur { font-weight: 700; text-align: center; padding: 4px 8px !important; font-size: 12px; }
+.xr-sol { font-weight: 700; text-align: center; padding: 4px 8px !important; }
+/* Planes de implementación y control */
+.xp { min-width: 1100px; }
+.xc { min-width: 1350px; }
+.xp-hash { background: #fff; width: 34px; }
+.xp-h1 { background: #1F497D; color: #fff; font-size: 15px; }
+.xp-h2 { background: #1F497D; color: #fff; }
+.xp-red { background: #C00000; color: #fff; }
+.xp-q { background: #EEECE1; font-size: 11px; font-weight: 700; }
+.xp-n { text-align: center; font-weight: 700; position: relative; }
+.xp-x { position: absolute; left: 1px; top: 1px; border: 0; background: transparent; color: #9AA3AD; cursor: pointer; font-size: 13px; line-height: 1; opacity: 0; }
+.xp tr:hover .xp-x, .xp-x:focus { opacity: 1; }
+.xp-x:hover { color: #C0392B; }
+.xl-sheet .xp td .xl-in, .xp td .xl-t { font-size: 12px; }
+/* Presentación paso a paso */
+.rca-stage { background: var(--card); border: 1px solid var(--line2); border-radius: 12px; padding: 14px 16px 18px; width: min(calc(100vw - 32px), 1680px); margin-left: 50%; transform: translateX(-50%); }
+.rp-h { display: flex; align-items: center; gap: 12px; }
+.rp-logo { height: 40px; background: #fff; border-radius: 6px; padding: 3px 6px; }
+.rp-t h2 { font-size: 20px; } .rp-t p { margin: 2px 0 0; color: var(--ink2); }
+.rp-count { font-weight: 700; color: var(--ink2); margin-right: 4px; }
+.rp-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 14px 0 12px; }
+.rp-step { display: flex; align-items: center; gap: 8px; text-align: left; background: var(--card3); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; cursor: pointer; color: var(--ink2); }
+.rp-step b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line2); flex: none; }
+.rp-step span { font-size: 12.5px; line-height: 1.2; }
+.rp-step.done { color: var(--ink); } .rp-step.done b { background: var(--blue); border-color: var(--tech); }
+.rp-step.on { color: var(--ink); border-color: var(--yellow); box-shadow: 0 0 0 1px var(--yellow) inset; } .rp-step.on b { background: var(--yellow); color: #0B1A2B; border-color: var(--yellow); }
+.rp-body .xl-sheet { font-size: 13.5px; }
+body.rca-full .topbar, body.rca-full .page-h, body.rca-full .subtabs, body.rca-full .rca-bar, body.rca-full .rca-stage + .note { display: none !important; }
+body.rca-full .rca-stage { position: fixed; inset: 0; z-index: 9000; width: auto; margin: 0; transform: none; border-radius: 0; border: 0; overflow: auto; padding: 18px 26px 26px; background: var(--bg); }
+@media (max-width: 760px) { .rp-steps { grid-template-columns: repeat(3, 1fr); } .rp-step span { font-size: 11px; } }
+@media print { .rca-bar, .rp-h .icon-btn, .rca-import { display: none !important; } .xl-sheet { box-shadow: none; } }
+
+.fb-cell[style*="grid-row:1"] { align-self: end; }
+
 </style>
 </head>
 <body>
@@ -1042,7 +1174,7 @@ function defaultState() {
     reports: { drafts: [], history: [] },
     dashboard: { kpis: KPI_DEFS.slice(0, 4).map((k) => k[0]).concat(['progress', 'nProblems', 'nWorse', 'nOverdue']), widgets: WIDGET_DEFS.map((w) => ({ id: w[0], visible: true })), evoSource: 'fy27' },
     filters: { machines: [], lines: [], problems: [], types: [], periods: [] },
-    discrepancyNotes: [], spcBaselines: [], ideas: [], presPlan: [], presentation: { items: ['g_pareto', 'g_cmp_machine', 'g_divergent', 'g_trend'] },
+    discrepancyNotes: [], spcBaselines: [], ideas: [], presPlan: [], rca: [], presentation: { items: ['g_pareto', 'g_cmp_machine', 'g_divergent', 'g_trend'] },
     ui: { tab: 'inicio' }
   };
 }
@@ -1150,7 +1282,9 @@ const Migrate = (() => {
     const from = d.schema || 0;
     // Colecciones de nivel superior y configuraciones.
     ['meta', 'settings', 'fy27', 'score', 'plan', 'scenarios', 'reports', 'dashboard', 'filters', 'presentation', 'ui'].forEach((k) => { d[k] = fill(d[k], def[k]); });
-    ['sectors', 'flows', 'deps', 'events', 'sessions', 'solutions', 'people', 'log', 'discrepancyNotes', 'spcBaselines', 'ideas', 'presPlan'].forEach((k) => { if (!Array.isArray(d[k])) d[k] = []; });
+    ['sectors', 'flows', 'deps', 'events', 'sessions', 'solutions', 'people', 'log', 'discrepancyNotes', 'spcBaselines', 'ideas', 'presPlan', 'rca'].forEach((k) => { if (!Array.isArray(d[k])) d[k] = []; });
+    // Análisis de causa raíz (Plan, 6 pasos): completar campos de cada análisis.
+    d.rca = d.rca.filter((a) => a && typeof a === 'object' && typeof a.id === 'string' && a.id); d.rca.forEach((a) => Rca.migrate(a));
     d.settings.rankWeights = fill(d.settings.rankWeights, def.settings.rankWeights);
     d.settings.econ = fill(d.settings.econ, def.settings.econ);
     // Entidades: completar campos de cada registro.
@@ -1534,6 +1668,7 @@ const Entities = (() => {
       case 'dnote': return U.byId(S.discrepancyNotes, id);
       case 'idea': return U.byId(S.ideas, id);
       case 'draft': return U.byId(S.reports.drafts, id);
+      case 'rca': return U.byId(S.rca || [], id);
       case 'root': return S;
       default: return null;
     }
@@ -3402,16 +3537,13 @@ const Sol = (() => {
   function overdue() {
     const t = U.todayISO(); const out = [];
     S.solutions.forEach((s) => { if (U.isISO(s.due) && s.due < t && !['implementada', 'descartada'].includes(s.execStatus)) out.push({ kind: 'Solución', label: s.desc || '(sin descripción)', due: s.due, nav: 'solution:' + s.id, owner: s.owner }); });
-    S.plan.todos.forEach((x) => { if (U.isISO(x.due) && x.due < t && x.status !== 'hecha') out.push({ kind: 'Pendiente', label: x.text || '(sin texto)', due: x.due, nav: 'tab:plan:pendientes', owner: x.owner }); });
     Entities.activeProblems().forEach((p) => { if (U.isISO(p.due) && p.due < t && p.status !== 'resuelto') out.push({ kind: 'Problema', label: Entities.problemLabel(p), due: p.due, nav: 'problem:' + p.id, owner: p.owner }); });
     return out.sort((a, b) => U.cmpStr(a.due, b.due));
   }
   function upcoming(days = 7) {
     const t = U.todayISO(), lim = U.addDays(t, days); const out = [];
     S.solutions.forEach((s) => { if (U.isISO(s.due) && s.due >= t && s.due <= lim && !['implementada', 'descartada'].includes(s.execStatus)) out.push({ kind: 'Solución', label: s.desc || '(sin descripción)', due: s.due, nav: 'solution:' + s.id, owner: s.owner }); });
-    S.plan.todos.forEach((x) => { if (U.isISO(x.due) && x.due >= t && x.due <= lim && x.status !== 'hecha') out.push({ kind: 'Pendiente', label: x.text, due: x.due, nav: 'tab:plan:pendientes', owner: x.owner }); });
     S.plan.diagDays.forEach((d) => { if (U.isISO(d.date) && d.date >= t && d.date <= lim && d.activities.some((a) => !a.done)) out.push({ kind: 'Diagnóstico', label: 'Día ' + d.n + ': ' + d.activities.filter((a) => !a.done).length + ' actividad(es)', due: d.date, nav: 'tab:trabajo:checklist' }); });
-    S.plan.phases.forEach((ph) => { const d = Calc.phaseDates(ph); if (d.from && d.from >= t && d.from <= lim) out.push({ kind: 'Fase', label: 'Inicio: ' + ph.name, due: d.from, nav: 'tab:plan:cronograma' }); });
     return out.sort((a, b) => U.cmpStr(a.due, b.due));
   }
   return { validate, relapse, relapses, overdue, upcoming };
@@ -3494,14 +3626,10 @@ const Sol = (() => {
   }
 
   function tCausa(p) {
-    const ish = Ishikawa.svg(p);
-    const branches = p.ishikawa.branches.map((b) => '<div class="ish-b"><div class="ish-bh">' + field('', 'problem:' + p.id + ':ishikawa.branches.' + p.ishikawa.branches.indexOf(b) + '.name', b.name, 'text', { bare: true }) + iconBtn('plus', 'ishAddCause', 'Agregar causa', { id: p.id, b: b.id }) + iconBtn('trash', 'ishDelBranch', 'Eliminar rama', { id: p.id, b: b.id }) + '</div>' +
-      b.causes.map((c, ci) => '<div class="ish-c"><input type="text" data-bind="problem:' + p.id + ':ishikawa.branches.' + p.ishikawa.branches.indexOf(b) + '.causes.' + ci + '.text" data-type="text" value="' + esc(c.text) + '" placeholder="Causa" aria-label="Causa">' +
-        '<select data-bind="problem:' + p.id + ':ishikawa.branches.' + p.ishikawa.branches.indexOf(b) + '.causes.' + ci + '.state" data-type="select" aria-label="Estado de la causa">' + opts([{ id: 'sospechada', name: 'Sospechada' }, { id: 'verificada', name: 'Verificada' }, { id: 'descartada', name: 'Descartada' }], c.state || 'sospechada') + '</select>' + iconBtn('x', 'ishDelCause', 'Quitar causa', { id: p.id, b: b.id, c: c.id }) + '</div>').join('') + '</div>').join('');
     const evid = p.evidence.map((e, i) => '<tr><td>' + field('', 'problem:' + p.id + ':evidence.' + i + '.date', e.date, 'date', { bare: true }) + '</td><td>' + field('', 'problem:' + p.id + ':evidence.' + i + '.origin', e.origin, 'text', { bare: true, ph: 'Origen' }) + '</td><td>' + field('', 'problem:' + p.id + ':evidence.' + i + '.obs', e.obs, 'text', { bare: true, ph: 'Observación' }) + '</td><td>' + field('', 'problem:' + p.id + ':evidence.' + i + '.concl', e.concl, 'text', { bare: true, ph: 'Conclusión' }) + '</td><td>' + iconBtn('trash', 'delEvidence', 'Eliminar evidencia', { id: p.id, i }) + '</td></tr>').join('');
-    const chosen = p.rootChainId && U.byId(p.causeChains, p.rootChainId);
-    return Views.causeChains(p) + '<div class="grid2"><div>' + card('Causa raíz del problema', (chosen ? '<p class="note">Elegida en la matriz de priorización (cadena ' + (p.causeChains.indexOf(chosen) + 1) + '). Puede ajustar la redacción.</p>' : '') + field('Causa raíz', 'problem:' + p.id + ':rootCause', p.rootCause, 'textarea', { rows: 2 }) + field('Causa raíz verificada con evidencia', 'problem:' + p.id + ':rootVerified', p.rootVerified, 'bool') + '<p class="note">' + (p.rootVerified ? '✓ Verificada' : '○ Sospechada: falta verificación') + '</p>', { icon: 'list' }) + '</div>' +
-      '<div>' + card('Diagrama Ishikawa', '<div class="ish-svg" data-keep-scroll="ish">' + ish + '</div><div class="ish-edit">' + branches + '</div>' + btn('Agregar rama', 'ishAddBranch', { icon: 'plus', cls: 'sm ghost', data: { id: p.id } }), { icon: 'fish' }) + '</div></div>' +
+    const old = Rca.importable().includes(p);
+    return '<p class="note rca-moved">' + ic('fish') + 'La espina de pescado y los 5 porqués ahora se trabajan en Plan (pasos 1 y 2), con el formato de la planilla F-C-214.00.' + (old ? ' Lo que este problema tenía cargado se conserva y se puede traer desde Plan › Espina de pescado.' : '') + ' ' + btn('Ir a la espina de pescado', 'navTo', { cls: 'sm link', data: { nav: 'tab:plan:espina' } }) + '</p>' +
+      card('Causa raíz del problema', field('Causa raíz', 'problem:' + p.id + ':rootCause', p.rootCause, 'textarea', { rows: 2 }) + field('Causa raíz verificada con evidencia', 'problem:' + p.id + ':rootVerified', p.rootVerified, 'bool') + '<p class="note">' + (p.rootVerified ? '✓ Verificada' : '○ Sospechada: falta verificación') + '</p>', { icon: 'list' }) +
       card('Evidencias escritas', '<div class="tbl-wrap"><table class="tbl edit"><thead><tr><th>Fecha</th><th>Origen</th><th>Observación</th><th>Conclusión</th><th></th></tr></thead><tbody>' + (evid || '<tr><td colspan="5" class="muted">Sin evidencias registradas.</td></tr>') + '</tbody></table></div>' + btn('Agregar evidencia', 'addEvidence', { icon: 'plus', cls: 'sm', data: { id: p.id } }), { icon: 'book' });
   }
 
@@ -3750,10 +3878,10 @@ const Analisis = (() => {
       '<div class="row-ctl">' + btn('Agregar participante', 'bsAdd', { icon: 'plus', cls: 'sm', data: { id: p.id } }) + '<span class="muted small">Cada persona propone una causa por cada M. Al escribir se sugieren las causas ya cargadas, para que se agrupen en el Pareto.</span></div>';
     const par = A.pareto(p);
     const any = par.some((g) => g.items.length);
-    const blocks = par.filter((g) => g.items.length).map((g) => '<div class="par-m"><h4>' + esc(g.m) + ' <em class="muted small">' + g.total + ' aporte(s)</em></h4><table class="tbl"><thead><tr><th>Causa</th><th class="num">Frec.</th><th class="num">%</th><th class="num">% acum.</th><th></th></tr></thead><tbody>' +
-      g.items.map((x, i) => '<tr' + (x.cum - x.pct < 80 ? ' class="vital"' : '') + '><td>' + esc(x.text) + '<span class="cbar"><i style="width:' + x.pct.toFixed(1) + '%"></i></span></td><td class="num">' + x.n + '</td><td class="num">' + fmt(x.pct, 0) + '</td><td class="num">' + fmt(x.cum, 0) + '</td><td>' + iconBtn('list', 'chainFromPareto', 'Analizar con cinco porqués', { id: p.id, m: g.key, i }) + '</td></tr>').join('') + '</tbody></table></div>').join('');
+    const blocks = par.filter((g) => g.items.length).map((g) => '<div class="par-m"><h4>' + esc(g.m) + ' <em class="muted small">' + g.total + ' aporte(s)</em></h4><table class="tbl"><thead><tr><th>Causa</th><th class="num">Frec.</th><th class="num">%</th><th class="num">% acum.</th></tr></thead><tbody>' +
+      g.items.map((x, i) => '<tr' + (x.cum - x.pct < 80 ? ' class="vital"' : '') + '><td>' + esc(x.text) + '<span class="cbar"><i style="width:' + x.pct.toFixed(1) + '%"></i></span></td><td class="num">' + x.n + '</td><td class="num">' + fmt(x.pct, 0) + '</td><td class="num">' + fmt(x.cum, 0) + '</td></tr>').join('') + '</tbody></table></div>').join('');
     const pc = any ? '<div class="par-grid">' + blocks + '</div><p class="note">Resaltadas: causas que acumulan hasta el 80 % de los aportes de cada M. Variantes de escritura con distintas mayúsculas o tildes se cuentan juntas.</p>' +
-      '<div class="row-ctl">' + btn('Llevar causas al Ishikawa', 'bsToIsh', { icon: 'fish', cls: 'sm', data: { id: p.id } }) + '</div>' : UI.empty('El Pareto aparece al cargar causas en la lluvia de ideas.', 'chart');
+      '<div class="row-ctl">' + btn('Llevar causas a la espina de pescado (Plan)', 'bsToIsh', { icon: 'fish', cls: 'sm', data: { id: p.id } }) + '</div>' : UI.empty('El Pareto aparece al cargar causas en la lluvia de ideas.', 'chart');
     return card('Lluvia de ideas por participante (6M)', table, { icon: 'bulb' }) + card('Pareto de causas por M', pc, { icon: 'chart' });
   };
 
@@ -3800,7 +3928,12 @@ const Analisis = (() => {
       if (has && !(await UI.confirm('¿Quitar este participante con sus causas y votos?', { danger: true }))) return;
       p.brainstorm = p.brainstorm.filter((x) => x.id !== pt.id); p.causeChains.forEach((c) => { delete c.votes[pt.id]; }); App.commit('Lluvia de ideas');
     },
-    bsToIsh: (el) => { const n = A.toIshikawa(P(el)); App.commit('Ishikawa'); UI.toast(n ? n + ' causa(s) agregada(s) al Ishikawa como sospechadas.' : 'El Ishikawa ya tiene todas las causas.', n ? 'ok' : 'info'); },
+    bsToIsh: (el) => {
+      const a = Rca.current(); if (!a) { UI.toast('Primero cree un análisis en Plan › Espina de pescado.', 'info', 5000); return; }
+      let n = 0;
+      A.pareto(P(el)).forEach((g) => { const b = Rca.bkey(g.m); if (!b) return; g.items.forEach((x) => { if (!a.causes.some((c) => c.b === b && A.norm(c.text) === A.norm(x.text))) { a.causes.push({ id: U.uid('c'), b, text: x.text, ok: false }); n++; } }); });
+      App.commit('Espina de pescado'); UI.toast(n ? n + ' causa(s) agregada(s) a la espina de pescado de “' + (a.name || 'Análisis') + '”.' : 'La espina de pescado ya tiene todas las causas.', n ? 'ok' : 'info');
+    },
     chainFromPareto: (el) => {
       const p = P(el); const g = A.pareto(p).find((x) => x.key === el.dataset.m); const it = g && g.items[Number(el.dataset.i)]; if (!it) return;
       if (p.causeChains.some((c) => A.norm(c.cause) === A.norm(it.text) && c.m === g.m)) { UI.toast('Ya hay una cadena para esa causa.', 'info'); return; }
@@ -3999,15 +4132,15 @@ const Lean = (() => {
       avoided: { v: isN(ag.avoided) ? U.fmtSigned(ag.avoided, 0) : '—', cls: isN(ag.avoided) ? (ag.avoided > 0 ? 'good' : ag.avoided < 0 ? 'bad' : '') : '', foot: isN(ag.avoided) ? (ag.avoided >= 0 ? 'min evitados' : 'min adicionales de parada') + ' · períodos comparables' : 'Sin pares comparables', icon: 'target', nav: 'tab:graficos:fy' },
       progress: { v: isN(pr.simple) ? fmt(pr.simple, 0) + ' %' : '—', foot: 'Simple' + (isN(pr.weighted) ? ' · ponderado FY26 ' + fmt(pr.weighted, 0) + ' %' + (pr.partial ? ' (' + pr.coverage + '/' + pr.n + ')' : '') : ''), icon: 'check', nav: 'tab:plan:resumen' },
       nProblems: { v: String(ps.length), foot: 'identificados (activos)', icon: 'list', nav: 'tab:plan:problemas' },
-      nResolved: { v: String(ps.filter((p) => p.status === 'resuelto').length), foot: 'resueltos', icon: 'check', nav: 'tab:plan:kanban' },
-      nReopened: { v: String(ps.filter((p) => p.status === 'reabierto').length), foot: 'reabiertos', icon: 'restore', nav: 'tab:plan:kanban' },
+      nResolved: { v: String(ps.filter((p) => p.status === 'resuelto').length), foot: 'resueltos', icon: 'check', nav: 'tab:plan:problemas' },
+      nReopened: { v: String(ps.filter((p) => p.status === 'reabierto').length), foot: 'reabiertos', icon: 'restore', nav: 'tab:plan:problemas' },
       nWorse: { v: String(metr.filter((m) => m.status.code === 'worse').length), cls: metr.some((m) => m.status.code === 'worse') ? 'bad' : '', foot: '▲ empeoraron vs FY26', icon: 'trendUp', nav: 'tab:graficos:fy' },
-      nSolImpl: { v: String(sols.filter((s) => s.execStatus === 'implementada').length), foot: 'soluciones implementadas', icon: 'tool', nav: 'tab:plan:soluciones' },
-      nSolPending: { v: String(sols.filter((s) => s.execStatus === 'implementada' && s.validation === 'pendiente').length), foot: 'implementadas, pendientes de validación', icon: 'clock', nav: 'tab:plan:soluciones' },
-      nOverdue: { v: String(od.length), cls: od.length ? 'bad' : '', foot: 'acciones vencidas', icon: 'alert', nav: 'tab:plan:soluciones' },
-      nUpcoming: { v: String(up.length), foot: 'próximos 7 días', icon: 'calendar', nav: 'tab:plan:soluciones' },
+      nSolImpl: { v: String(sols.filter((s) => s.execStatus === 'implementada').length), foot: 'soluciones implementadas', icon: 'tool', nav: 'tab:plan:problemas' },
+      nSolPending: { v: String(sols.filter((s) => s.execStatus === 'implementada' && s.validation === 'pendiente').length), foot: 'implementadas, pendientes de validación', icon: 'clock', nav: 'tab:plan:problemas' },
+      nOverdue: { v: String(od.length), cls: od.length ? 'bad' : '', foot: 'acciones vencidas', icon: 'alert', nav: 'tab:plan:problemas' },
+      nUpcoming: { v: String(up.length), foot: 'próximos 7 días', icon: 'calendar', nav: 'tab:plan:problemas' },
       projection: { v: isN(ag.projection) ? fmt(ag.projection, 0) : '—', foot: 'min/año · estimación (ritmo × ' + S.settings.weeksPerYear + ' sem.)', icon: 'sim', nav: 'tab:graficos:fy' },
-      economic: { v: eco && isN(eco.saving) ? fmt(eco.saving, 0) + ' ' + esc(eco.currency) : '—', cls: eco && isN(eco.saving) ? (eco.saving >= 0 ? 'good' : 'bad') : '', foot: eco && isN(eco.saving) ? 'estimación, no ahorro realizado' : 'Configure costo por minuto', icon: 'money', nav: 'tab:plan:escenarios' }
+      economic: { v: eco && isN(eco.saving) ? fmt(eco.saving, 0) + ' ' + esc(eco.currency) : '—', cls: eco && isN(eco.saving) ? (eco.saving >= 0 ? 'good' : 'bad') : '', foot: eco && isN(eco.saving) ? 'estimación, no ahorro realizado' : 'Configure costo por minuto', icon: 'money' }
     };
   }
 
@@ -4024,7 +4157,7 @@ const Lean = (() => {
     priorities: () => {
       const rk = Score.ranking(UI.fProblems(), { periodIds: UI.fPeriods(), range: UI.fRange() });
       const top = rk.combined.slice(0, 6);
-      return card('Problemas prioritarios', list(top.map((r) => pRow(r.p, '<strong>' + fmt(r.value, rk.source === 'fy27' ? 1 : 0) + '</strong><em>#' + r.rank + '</em>', 'minutos de pérdida · ' + rk.label)), 'Sin problemas con pérdidas en ' + rk.label + '.') + (rk.pending.length ? '<p class="note">' + rk.pending.length + ' problema(s) sin pérdidas en la fuente ' + esc(rk.label) + '.</p>' : ''), { icon: 'star', actions: btn('Ver ranking', 'navTo', { cls: 'sm link', data: { nav: 'tab:plan:score' } }) });
+      return card('Problemas prioritarios', list(top.map((r) => pRow(r.p, '<strong>' + fmt(r.value, rk.source === 'fy27' ? 1 : 0) + '</strong><em>#' + r.rank + '</em>', 'minutos de pérdida · ' + rk.label)), 'Sin problemas con pérdidas en ' + rk.label + '.') + (rk.pending.length ? '<p class="note">' + rk.pending.length + ' problema(s) sin pérdidas en la fuente ' + esc(rk.label) + '.</p>' : ''), { icon: 'star', actions: btn('Ver problemas', 'navTo', { cls: 'sm link', data: { nav: 'tab:plan:problemas' } }) });
     },
     worst: () => {
       const ms = UI.fProblems().map((p) => Calc.problemMetrics(p, UI.fPeriods())).filter((m) => m.status.code === 'worse').sort((a, b) => b.var.abs - a.var.abs).slice(0, 6);
@@ -4062,7 +4195,7 @@ const Lean = (() => {
       const cw = Calc.currentWeek(); const pr = Calc.progress(UI.fProblems());
       return card('Estado general del proyecto', '<p class="muted small">' + (cw === null ? 'Defina la fecha de inicio del proyecto en Configuración o Plan.' : cw === 0 ? 'El proyecto aún no comenzó.' : 'Semana ' + Math.min(cw, 12) + ' de 12' + (cw > 12 ? ' (cronograma finalizado)' : '')) + '</p>' +
         S.plan.phases.map((ph) => { const p = Calc.phaseProgress(ph); const d = Calc.phaseDates(ph); const late = d.to && d.to < U.todayISO() && (p.pct || 0) < 100; return '<div class="pbar"><span>' + esc(ph.name) + (late ? ' <em class="bad">atrasada</em>' : '') + '</span><span class="cbar"><i style="width:' + (p.pct || 0) + '%"></i></span><strong>' + (isN(p.pct) ? fmt(p.pct, 0) + ' %' : '—') + '</strong></div>'; }).join('') +
-        '<p class="note">Avance simple ' + (isN(pr.simple) ? fmt(pr.simple, 0) + ' %' : '—') + (isN(pr.weighted) ? ' · ponderado por pérdidas FY26 ' + fmt(pr.weighted, 0) + ' %' : '') + '. El avance de gestión no equivale a reducción de pérdidas.</p>', { icon: 'plan', actions: btn('Ver Plan', 'navTo', { cls: 'sm link', data: { nav: 'tab:plan:cronograma' } }) });
+        '<p class="note">Avance simple ' + (isN(pr.simple) ? fmt(pr.simple, 0) + ' %' : '—') + (isN(pr.weighted) ? ' · ponderado por pérdidas FY26 ' + fmt(pr.weighted, 0) + ' %' : '') + '. El avance de gestión no equivale a reducción de pérdidas.</p>', { icon: 'plan', actions: btn('Ver Plan', 'navTo', { cls: 'sm link', data: { nav: 'tab:plan:resumen' } }) });
     }
   };
 
@@ -4100,14 +4233,15 @@ const Lean = (() => {
 
 /* ===== 13-plan.js ===== */
 /* =====================================================================
-   PESTAÑA PLAN · Indicadores, cronograma, diagnóstico, problemas, Kanban,
-   Score, soluciones, escenarios (MÓDULO 15) y pendientes.
+   PESTAÑA PLAN · Resumen, problemas y análisis de causa raíz en 6 pasos
+   (espina de pescado → plan de control, ver 13b-rca.js).
    ===================================================================== */
 (() => {
   const esc = U.esc, fmt = U.fmt, isN = U.isNum, ic = U.icon;
   const { card, kpi, btn, iconBtn, field, badge, statusBadge, opts, chartCard } = UI;
   const st = UI.st;
-  const SUBS = [['resumen', 'Resumen', 'activity'], ['cronograma', 'Cronograma', 'calendar'], ['diagnostico', 'Diagnóstico', 'clock'], ['problemas', 'Problemas', 'list'], ['kanban', 'Kanban', 'kanban'], ['score', 'Ranking por pérdidas', 'star'], ['soluciones', 'Soluciones', 'bulb'], ['escenarios', 'Escenarios e impacto', 'sim'], ['pendientes', 'Pendientes', 'check']];
+  const SUBS = [['resumen', 'Resumen', 'activity'], ['problemas', 'Problemas', 'list'], ['espina', '1 · Espina de pescado', 'fish'], ['porques', '2 · 5 porqués', 'list'], ['msol', '3 · Matriz de soluciones', 'bulb'], ['mriesgo', '4 · Matriz de riesgos', 'alert'], ['implementacion', '5 · Plan de implementación', 'calendar'], ['control', '6 · Plan de control', 'check'], ['presentar', 'Presentar', 'present']];
+  const RCA = ['espina', 'porques', 'msol', 'mriesgo', 'implementacion', 'control', 'presentar'];
 
   /* ---------------- Resumen ---------------- */
   function resumen() {
@@ -4133,45 +4267,6 @@ const Lean = (() => {
       '<div class="grid2">' + chartCard('plan_phases', '', Charts.get('g_phases', { half: true })) + chartCard('plan_probprog', '', Charts.get('g_probprog', { half: true })) + '</div>';
   }
 
-  /* ---------------- Gantt ---------------- */
-  function gantt() {
-    const W = Math.max(720, UI.chartWidth('full')), labelW = 190, top = 40, rowH = 40, weeks = 12;
-    const pw = W - labelW - 20, cw = pw / weeks, H = top + S.plan.phases.length * rowH + 30;
-    const st0 = S.settings.projectStart, cur = Calc.currentWeek();
-    let s = '<svg class="chart gantt" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="Cronograma de 12 semanas">';
-    for (let w = 0; w < weeks; w++) {
-      const x = labelW + w * cw;
-      s += '<rect x="' + x + '" y="' + (top - 6) + '" width="' + cw + '" height="' + (H - top - 18) + '" fill="' + (w % 2 ? 'rgba(118,198,250,.03)' : 'transparent') + '"/><line class="c-grid" x1="' + x + '" x2="' + x + '" y1="' + (top - 6) + '" y2="' + (H - 24) + '"/>';
-      s += '<text class="c-sub" x="' + (x + cw / 2) + '" y="14" text-anchor="middle">S' + (w + 1) + '</text>';
-      if (U.isISO(st0)) s += '<text class="c-sub c-small" x="' + (x + cw / 2) + '" y="28" text-anchor="middle">' + U.fmtDate(U.addDays(st0, w * 7)).slice(0, 5) + '</text>';
-    }
-    const X = (wk) => labelW + (wk - 1) * cw;
-    const dayX = (d) => labelW + (U.diffDays(st0, d) / 7) * cw;
-    S.plan.phases.forEach((ph, i) => {
-      const y = top + i * rowH; const pr = Calc.phaseProgress(ph); const d = Calc.phaseDates(ph);
-      const late = d.to && d.to < U.todayISO() && (pr.pct === null || pr.pct < 100);
-      s += Chart.textLines(labelW - 10, y + rowH / 2, Chart.wrap(ph.name, 26, 2), 'c-ink c-label', 'end', 12);
-      const x1 = X(ph.start), x2 = X(ph.end + 1);
-      const tip = ph.name + ' · semanas ' + ph.start + '–' + ph.end + (d.from ? ' (' + U.fmtDate(d.from) + ' – ' + U.fmtDate(d.to) + ')' : '') + ' · avance ' + (isN(pr.pct) ? fmt(pr.pct, 0) + ' %' : 'sin actividades') + (ph.owner ? ' · ' + ph.owner : '') + (late ? ' · ATRASADA' : '');
-      s += '<rect class="mark" x="' + x1 + '" y="' + (y + 8) + '" width="' + (x2 - x1 - 2) + '" height="18" rx="4" fill="#163A5E" stroke="' + (late ? CFG.SEM.worse : '#268BDA') + '"' + Chart.tipAttrs(tip) + '/>';
-      if (isN(pr.pct) && pr.pct > 0) s += '<rect x="' + x1 + '" y="' + (y + 8) + '" width="' + ((x2 - x1 - 2) * pr.pct / 100) + '" height="18" rx="4" fill="#268BDA" pointer-events="none"/>';
-      s += '<text class="c-ink c-small" x="' + (x1 + 6) + '" y="' + (y + 18) + '" dominant-baseline="middle" pointer-events="none">' + (isN(pr.pct) ? fmt(pr.pct, 0) + ' %' : '') + (late ? ' ⚠' : '') + '</text>';
-      if (U.isISO(st0) && U.isISO(ph.actualStart)) {
-        const a = dayX(ph.actualStart), b = U.isISO(ph.actualEnd) ? dayX(U.addDays(ph.actualEnd, 1)) : dayX(U.todayISO());
-        s += '<rect class="mark" x="' + Math.max(labelW, a) + '" y="' + (y + 29) + '" width="' + Math.max(2, Math.min(labelW + pw, b) - Math.max(labelW, a)) + '" height="5" rx="2" fill="#F1C51B"' + Chart.tipAttrs(ph.name + ' · real: ' + U.fmtDate(ph.actualStart) + ' – ' + (U.isISO(ph.actualEnd) ? U.fmtDate(ph.actualEnd) : 'en curso')) + '/>';
-      }
-    });
-    if (cur && cur >= 1 && cur <= weeks && U.isISO(st0)) { const x = dayX(U.todayISO()); s += '<line x1="' + x + '" x2="' + x + '" y1="' + (top - 10) + '" y2="' + (H - 20) + '" stroke="#F1C51B" stroke-width="1.5" stroke-dasharray="3 3"/><text x="' + x + '" y="' + (H - 6) + '" text-anchor="middle" class="c-small" fill="#F1C51B">Hoy · S' + cur + '</text>'; }
-    return s + '</svg>';
-  }
-  function cronograma() {
-    const rows = S.plan.phases.map((ph) => { const k = 'phase:' + ph.id + ':'; const pr = Calc.phaseProgress(ph); const d = Calc.phaseDates(ph); return '<tr><td>' + field('', k + 'name', ph.name, 'text', { bare: true }) + '</td><td>' + field('', k + 'start', ph.start, 'int', { bare: true }) + '</td><td>' + field('', k + 'end', ph.end, 'int', { bare: true }) + '</td><td>' + (d.from ? U.fmtDate(d.from) + ' – ' + U.fmtDate(d.to) : '—') + '</td><td>' + field('', k + 'owner', ph.owner, 'person', { bare: true }) + '</td><td>' + field('', k + 'actualStart', ph.actualStart, 'date', { bare: true }) + '</td><td>' + field('', k + 'actualEnd', ph.actualEnd, 'date', { bare: true }) + '</td><td class="num">' + (isN(pr.pct) ? fmt(pr.pct, 0) + ' %' : '—') + '</td></tr>'; }).join('');
-    const steps = S.plan.steps.map((s, i) => '<tr><td>' + (i + 1) + '</td><td>' + field('', 'step:' + s.id + ':name', s.name, 'text', { bare: true }) + '</td><td>' + field('', 'step:' + s.id + ':phaseId', s.phaseId, 'select', { bare: true, list: S.plan.phases }) + '</td></tr>').join('');
-    return card('Cronograma de 12 semanas', '<div class="row-ctl">' + field('Fecha de inicio del proyecto', 'settings:x:projectStart', S.settings.projectStart, 'date') + '<span class="muted small">Barra azul: planificado y avance real · barra amarilla: fechas reales · línea punteada: semana actual.</span></div><div class="hscroll" data-keep-scroll="gantt">' + gantt() + '</div>', { icon: 'calendar' }) +
-      card('Fases', '<div class="tbl-wrap"><table class="tbl edit"><thead><tr><th>Fase</th><th>Sem. inicio</th><th>Sem. fin</th><th>Fechas planificadas</th><th>Responsable</th><th>Inicio real</th><th>Fin real</th><th class="num">Avance</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="note">El avance de cada fase se vincula a los pasos de los problemas asignados a esa fase (y, en la primera fase, a las actividades del diagnóstico). No se calcula por transcurso del tiempo.</p>', { icon: 'list' }) +
-      card('Ocho pasos de seguimiento y su fase', '<div class="tbl-wrap"><table class="tbl edit"><thead><tr><th>#</th><th>Paso</th><th>Fase asociada</th></tr></thead><tbody>' + steps + '</tbody></table></div>', { icon: 'check' });
-  }
-
   /* ---------------- Diagnóstico ---------------- */
   function dayCard(d, compact) {
     const k = 'diag:' + d.id + ':';
@@ -4182,12 +4277,6 @@ const Lean = (() => {
       field('Notas', k + 'notes', d.notes, 'textarea', { rows: 2 }) + field('Resultados', k + 'results', d.results, 'textarea', { rows: 2 }) + '</article>';
   }
   Views.dayCard = dayCard;
-  function diagnostico() {
-    const hp = U.sum(S.plan.diagDays, (d) => d.plannedHours), hr = U.sum(S.plan.diagDays, (d) => d.realHours);
-    return '<p class="muted">Diagnóstico de 3 semanas · 4 días por semana · ' + S.plan.diagDays.length + ' días · ' + fmt(hp, 0) + ' h planificadas · ' + fmt(hr, 1) + ' h reales. ' + btn('Abrir checklist diario', 'navTo', { cls: 'sm link', data: { nav: 'tab:trabajo:checklist' } }) + '</p>' +
-      [1, 2, 3].map((w) => '<h3 class="sec">Semana ' + w + '</h3><div class="days">' + S.plan.diagDays.filter((d) => d.week === w).map((d) => dayCard(d)).join('') + '</div>').join('') +
-      chartCard('plan_diag', '', Charts.get('g_diag'));
-  }
 
   /* ---------------- Problemas ---------------- */
   function problemas() {
@@ -4203,122 +4292,11 @@ const Lean = (() => {
       }).join(''))(Score.ranking(Entities.activeProblems()));
   }
 
-  /* ---------------- Kanban ---------------- */
-  function kanban() {
-    const ps = UI.fProblems();
-    return UI.filterBar('El filtro de períodos no aplica al estado de gestión.') + '<div class="kanban" data-keep-scroll="kanban">' + CFG.STATUSES.map((stt) => {
-      const cards = ps.filter((p) => p.status === stt.id).map((p) => {
-        const mt = Calc.problemMetrics(p, null);
-        const sols = S.solutions.filter((s) => s.problemId === p.id);
-        return '<article class="kcard" draggable="true" data-drag="' + p.id + '" style="--mc:' + Entities.machineColor(p.machineId) + '"><button type="button" class="linklike kt" data-nav="problem:' + p.id + '">' + esc(Entities.problemLabel(p)) + '</button>' +
-          '<div class="km"><span>' + esc(Entities.machine(p.machineId).name) + '</span>' + (p.owner ? '<span>' + ic('user') + esc(p.owner) + '</span>' : '') + '</div>' +
-          '<div class="km"><span>' + (isN(p.fy26) ? fmt(p.fy26, 0) + ' min/año' : 'sin FY26') + '</span><span>' + fmt(mt.steps, 0) + ' %</span></div>' +
-          '<div class="km">' + (p.due ? '<span' + (p.due < U.todayISO() && p.status !== 'resuelto' ? ' class="bad"' : '') + '>' + ic('calendar') + U.fmtDate(p.due) + '</span>' : '') + (sols.length ? '<span>' + sols.filter((s) => s.execStatus === 'implementada').length + '/' + sols.length + ' soluc. impl.</span>' : '') + '</div>' +
-          Views.pdcaBar(p, true) + '<select class="ksel" data-chg="kanbanMove" data-id="' + p.id + '" aria-label="Mover a estado">' + opts(CFG.STATUSES, p.status) + '</select></article>';
-      }).join('');
-      return '<section class="kcol" data-drop="' + stt.id + '"><header>' + esc(stt.name) + '<span>' + ps.filter((p) => p.status === stt.id).length + '</span></header>' + (cards || '<p class="muted small kempty">Arrastre aquí</p>') + '</section>';
-    }).join('') + '</div><p class="note">Mover una tarjeta cambia solo el estado de gestión (queda en el historial); no modifica pérdidas ni valida soluciones.</p>';
-  }
-
-  /* ---------------- Ranking por minutos de pérdida ---------------- */
-  function score() {
-    const rk = Score.ranking(UI.fProblems(), { periodIds: UI.fPeriods(), range: UI.fRange() });
-    const rows = rk.byLoss.map((r) => '<tr><td>' + r.rank + '</td><td><button type="button" class="linklike" data-nav="problem:' + r.p.id + '">' + esc(Entities.problemLabel(r.p)) + '</button></td><td>' + esc(Entities.machine(r.p.machineId).name) + '</td><td class="num">' + fmt(r.value, 1) + '</td><td class="num">' + fmt(r.nl, 0) + '</td></tr>').join('');
-    return card('Criterio de priorización', '<div class="grid4">' +
-        field('Fuente de minutos de pérdida', 'settings:x:rankSource', S.settings.rankSource, 'select', { list: [{ id: 'fy26', name: 'FY26 · minutos anuales' }, { id: 'fy27', name: 'FY27 · ritmo min/sem' }, { id: 'campo', name: 'Campo · minutos registrados' }] }) + '</div>' +
-        '<p class="note">Los problemas se priorizan únicamente por sus minutos de pérdida en la fuente elegida. Índice = 100 × pérdidas / pérdidas del problema mayor. Universo actual: ' + rk.byLoss.length + ' problema(s) con datos en ' + esc(rk.label) + (UI.filtersActive() ? ' según los filtros activos.' : '.') + ' Desempate: nombre del problema.</p>', { icon: 'star' }) +
-      UI.filterBar() +
-      chartCard('plan_rank', '', Charts.get('g_ranking')) +
-      '<div class="grid2">' + card('Ranking por minutos de pérdida', rows ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Problema</th><th>Máquina</th><th class="num">Pérdidas</th><th class="num">Índice 0–100</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : UI.empty('Sin problemas con pérdidas en ' + rk.label + '.'), { icon: 'chart' }) +
-      card('Sin datos de pérdidas', rk.pending.length ? '<ul class="lst">' + rk.pending.map((r) => '<li><button type="button" class="lst-i" data-nav="problem:' + r.p.id + '"><span class="lst-t">' + esc(Entities.problemLabel(r.p)) + '<em>sin pérdidas en ' + esc(rk.label) + '</em></span></button></li>').join('') + '</ul><p class="note">No entran en el ranking; siguen apareciendo en Pareto y listados.</p>' : UI.empty('Todos los problemas tienen pérdidas en la fuente elegida.'), { icon: 'clock' }) + '</div>';
-  }
-
-  /* ---------------- Soluciones ---------------- */
-  function soluciones() {
-    const t = U.todayISO();
-    const rows = S.solutions.map((s) => { const p = Entities.problem(s.problemId); const over = U.isISO(s.due) && s.due < t && !['implementada', 'descartada'].includes(s.execStatus); return '<tr class="' + (over ? 'over' : '') + '"><td><button type="button" class="linklike" data-nav="solution:' + s.id + '">' + esc(s.desc || '(sin descripción)') + '</button></td><td>' + esc(Entities.problemLabel(p)) + '</td><td>' + esc(s.owner || '—') + '</td><td>' + U.fmtDate(s.due) + (over ? ' <span class="badge b-worse">Vencida</span>' : '') + '</td><td>' + esc(UI.nameOf(CFG.EXEC_STATUS, s.execStatus)) + '</td><td>' + esc(UI.nameOf(CFG.APPROVAL, s.approval.status)) + '</td><td>' + esc(UI.nameOf(CFG.VALIDATION, s.validation)) + '</td><td class="num">' + (isN(s.expectedRed) ? fmt(s.expectedRed, 0) + ' %' : '—') + '</td></tr>'; }).join('');
-    return '<div class="grid2">' + card('Acciones vencidas', listItems(Sol.overdue(), 'b-worse', 'Sin acciones vencidas.'), { icon: 'alert' }) + card('Próximos 14 días', listItems(Sol.upcoming(14), 'b-st', 'Sin vencimientos próximos.'), { icon: 'calendar' }) + '</div>' +
-      card('Todas las soluciones', rows ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Solución</th><th>Problema</th><th>Responsable</th><th>Fecha límite</th><th>Ejecución</th><th>Aprobación</th><th>Validación</th><th class="num">Red. esperada</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : UI.empty('Sin soluciones. Agréguelas desde la ficha de cada problema.', 'bulb'), { icon: 'bulb' }) +
-      card('Calendario interno', calendar(), { icon: 'calendar', actions: iconBtn('chevL', 'calNav', 'Mes anterior', { d: -1 }) + iconBtn('chevR', 'calNav', 'Mes siguiente', { d: 1 }) }) +
-      chartCard('plan_solst', '', Charts.get('g_solstatus'));
-  }
-  function listItems(items, cls, emptyMsg) { return items.length ? '<ul class="lst">' + items.map((x) => '<li><button type="button" class="lst-i" data-nav="' + esc(x.nav) + '"><span class="badge ' + cls + '">' + esc(x.kind) + '</span><span class="lst-t">' + esc(x.label) + '<em>' + esc(x.owner || '') + '</em></span><span class="lst-r"><strong>' + U.fmtDate(x.due) + '</strong></span></button></li>').join('') + '</ul>' : UI.empty(emptyMsg); }
-  function calendar() {
-    const base = st.sel.calMonth || U.todayISO().slice(0, 7);
-    const [y, m] = base.split('-').map(Number);
-    const first = base + '-01', last = U.monthEnd(y, m);
-    const start = U.weekStart(first);
-    const items = [];
-    S.solutions.forEach((s) => { if (U.isISO(s.due)) items.push({ d: s.due, t: 'Vence: ' + (s.desc || 'solución'), nav: 'solution:' + s.id, cls: 'ev-due' }); if (U.isISO(s.implDate)) items.push({ d: s.implDate, t: 'Implementación: ' + (s.desc || 'solución'), nav: 'solution:' + s.id, cls: 'ev-impl' }); });
-    S.plan.todos.forEach((x) => { if (U.isISO(x.due)) items.push({ d: x.due, t: 'Pendiente: ' + x.text, nav: 'tab:plan:pendientes', cls: 'ev-todo' }); });
-    S.plan.diagDays.forEach((d) => { if (U.isISO(d.date)) items.push({ d: d.date, t: 'Diagnóstico día ' + d.n, nav: 'tab:trabajo:checklist', cls: 'ev-diag' }); });
-    let h = '<div class="cal-h">' + U.MONTHS[m - 1] + ' ' + y + '</div><div class="cal">' + ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((d) => '<div class="cal-dn">' + d + '</div>').join('');
-    for (let d = start; d <= last || U.diffDays(start, d) % 7 !== 0; d = U.addDays(d, 1)) {
-      const its = items.filter((x) => x.d === d);
-      h += '<div class="cal-d' + (d.slice(0, 7) !== base ? ' out' : '') + (d === U.todayISO() ? ' today' : '') + '"><span>' + Number(d.slice(8)) + '</span>' + its.map((x) => '<button type="button" class="cal-ev ' + x.cls + '" data-nav="' + esc(x.nav) + '" title="' + esc(x.t) + '">' + esc(x.t) + '</button>').join('') + '</div>';
-      if (U.diffDays(start, d) > 42) break;
-    }
-    return h + '</div>';
-  }
-
-  /* ---------------- Escenarios (17) e impacto económico (18) ---------------- */
-  function escenarios() {
-    const src = S.scenarios.refSource;
-    const ps = Entities.activeProblems();
-    const unit = src === 'fy26' ? 'min/sem (base FY26)' : src === 'fy27' ? 'min/sem (FY27)' : 'min/sem (manual)';
-    const res = S.scenarios.list.map((sc) => ({ sc, r: Calc.scenario(sc, ps, src) }));
-    // Orden lógico: pesimista ≤ esperado ≤ optimista (por problema y por máquina).
-    const warns = [];
-    const [pe, es, op] = S.scenarios.list;
-    ps.forEach((p) => { const a = pe.byProblem[p.id], b = es.byProblem[p.id], c = op.byProblem[p.id]; if ([a, b, c].filter(isN).length >= 2 && ((isN(a) && isN(b) && a > b) || (isN(b) && isN(c) && b > c) || (isN(a) && isN(c) && a > c))) warns.push(Entities.problemLabel(p)); });
-    Entities.machinesSorted().forEach((m) => { const v = [pe, es, op].map((s) => s.byMachine[m.id]); if ((isN(v[0]) && isN(v[1]) && v[0] > v[1]) || (isN(v[1]) && isN(v[2]) && v[1] > v[2])) warns.push(m.name); });
-    const machinesHtml = Entities.machinesSorted().map((m) => {
-      const mp = ps.filter((p) => p.machineId === m.id);
-      const head = '<tr class="mrow"><td>' + UI.dot(m.color) + '<strong>' + esc(m.name) + '</strong></td><td class="num">' + fmt(res[0].r.machines.find((x) => x.machineId === m.id) ? res[0].r.machines.find((x) => x.machineId === m.id).ref : null, 1) + '</td>' +
-        S.scenarios.list.map((sc) => { const mode = sc.machineMode[m.id] || 'problem'; return '<td><select data-chg="scMode" data-sc="' + sc.id + '" data-m="' + m.id + '" aria-label="Modo">' + opts([{ id: 'problem', name: 'Por problema' }, { id: 'machine', name: 'Total máquina' }], mode) + '</select>' + (mode === 'machine' ? field('', 'scenario:' + sc.id + ':byMachine.' + m.id, sc.byMachine[m.id], 'pct', { bare: true, ph: '%' }) : '') + '</td>'; }).join('') + '</tr>';
-      const rows = mp.map((p) => '<tr><td class="ind">' + esc(Entities.problemLabel(p)) + '</td><td class="num">' + fmt(Calc.scenarioRef(p, src), 1) + '</td>' + S.scenarios.list.map((sc) => '<td>' + ((sc.machineMode[m.id] || 'problem') === 'problem' ? field('', 'scenario:' + sc.id + ':byProblem.' + p.id, sc.byProblem[p.id], 'pct', { bare: true, ph: '%' }) : '<span class="muted small">usa total</span>') + '</td>').join('') + '</tr>').join('');
-      return head + rows;
-    }).join('');
-    const summary = res.map(({ sc, r }) => '<div class="scn"><h4>' + esc(sc.name) + '</h4>' +
-      '<div class="mini"><span>Pérdidas de referencia</span><strong>' + fmt(r.ref, 1) + '</strong><em>' + unit + '</em></div><div class="mini"><span>Minutos recuperados estimados</span><strong class="good">' + fmt(r.rec, 1) + '</strong><em>min/sem · ' + U.fmtPct(r.pct) + '</em></div><div class="mini"><span>Pérdidas proyectadas</span><strong>' + fmt(r.after, 1) + '</strong><em>min/sem</em></div>' +
-      '<div class="mini"><span>Recuperado anual estimado</span><strong>' + fmt(r.rec * S.settings.weeksPerYear, 0) + '</strong><em>min/año</em></div>' + econLine(r.rec * S.settings.weeksPerYear) +
-      '<ul class="lst small">' + r.machines.map((x) => '<li>' + UI.dot(Entities.machineColor(x.machineId)) + esc(Entities.machine(x.machineId).name) + ': ' + fmt(x.ref, 1) + ' → ' + fmt(x.after, 1) + ' (' + (isN(x.pct) ? U.fmtPct(x.pct, 0) : '—') + ')</li>').join('') + '</ul></div>').join('');
-    const groups = Entities.machinesSorted().map((m) => ({ label: m.name, bars: [{ label: 'Actual', segments: [{ value: (res[0].r.machines.find((x) => x.machineId === m.id) || {}).ref, color: U.mix(m.color, '#E8EFF7', 0.5), tip: m.name + ' referencia' }] }].concat(res.map(({ sc, r }) => { const x = r.machines.find((y) => y.machineId === m.id) || {}; return { label: sc.name.slice(0, 4) + '.', segments: [{ value: x.after, color: m.color, tip: m.name + ' · ' + sc.name + ': ' + fmt(x.after, 1) + ' min/sem proyectados' }] }; })) }));
-    const chart = { svg: Chart.vbars(groups, { width: UI.chartWidth('full'), unit: 'min/sem proyectados', valueLabels: true, decimals: 0, barLabels: true, bottom: 58 }), table: Chart.table(['Escenario', 'Referencia', 'Recuperado', 'Proyectado', '%'], res.map(({ sc, r }) => [sc.name, fmt(r.ref, 1), fmt(r.rec, 1), fmt(r.after, 1), U.fmtPct(r.pct)])) };
-    return '<p class="warn">' + ic('sim') + 'Estimaciones hipotéticas: no modifican registros reales, indicadores históricos ni resultados validados.</p>' +
-      card('Simulador de mejoras', '<div class="row-ctl">' + field('Pérdidas de referencia', 'scenarios:x:refSource', src, 'select', { list: [{ id: 'fy26', name: 'Base FY26 (min/sem)' }, { id: 'fy27', name: 'Ritmo FY27 (min/sem)' }, { id: 'manual', name: 'Valor actual manual (min/sem)' }] }) + '</div>' +
-        (warns.length ? '<p class="warn">' + ic('alert') + 'Orden ilógico (pesimista ≤ esperado ≤ optimista) en: ' + esc(warns.join(', ')) + '.</p>' : '') +
-        '<div class="tbl-wrap" data-keep-scroll="scn"><table class="tbl edit"><thead><tr><th>Máquina / problema</th><th class="num">Referencia</th>' + S.scenarios.list.map((s) => '<th>' + esc(s.name) + ' (reducción %)</th>').join('') + '</tr></thead><tbody>' + machinesHtml + '</tbody></table></div>' +
-        '<p class="note">Minutos recuperados = referencia × reducción. Proyectadas = referencia − recuperados. Por máquina se usa la suma por problema o una reducción total de la máquina, nunca ambas (sin doble conteo).</p>', { icon: 'sim' }) +
-      '<div class="scns">' + summary + '</div>' + chartCard('plan_scn', 'Comparación entre escenarios', chart) +
-      card('Impacto económico y productivo (opcional)', '<div class="grid4">' + field('Moneda', 'settings:x:econ.currency', S.settings.econ.currency, 'text') + field('Costo evitable por minuto', 'settings:x:econ.costPerMin', S.settings.econ.costPerMin, 'num', { ph: 'opcional' }) + field('Tasa de producción recuperable (por min)', 'settings:x:econ.prodRate', S.settings.econ.prodRate, 'num', { ph: 'opcional' }) + field('Unidad de producción', 'settings:x:econ.prodUnit', S.settings.econ.prodUnit, 'text', { ph: 'p. ej. unidades' }) + '</div>' +
-        econReal() + '<p class="note">Producción potencialmente recuperada = minutos × tasa; ahorro estimado = minutos × costo; impacto neto = ahorro − costo de implementación. Son estimaciones: no representan producción fabricada ni ahorros realizados. Una sola moneda; no se suman monedas distintas. No se suman pérdidas de equipos dependientes para evitar doble contabilización.</p>', { icon: 'money' });
-  }
-  function econLine(minYear) {
-    const e = Calc.economic(minYear); if (!e) return '';
-    return (isN(e.saving) ? '<div class="mini"><span>Ahorro anual estimado</span><strong>' + fmt(e.saving, 0) + ' ' + esc(e.currency) + '</strong><em>hipotético</em></div>' : '') + (isN(e.production) ? '<div class="mini"><span>Producción potencial</span><strong>' + fmt(e.production, 0) + '</strong><em>' + esc(e.unit || 'unidades') + '/año</em></div>' : '');
-  }
-  function econReal() {
-    const ag = Calc.aggregate(Entities.activeProblems(), null);
-    if (!isN(ag.avoided)) return '<p class="muted small">Sin minutos evitados comparables FY26–FY27 para estimar impacto.</p>';
-    const e = Calc.economic(ag.avoided);
-    const cost = U.sum(S.solutions.filter((s) => s.execStatus === 'implementada'), (s) => s.cost);
-    return '<div class="valbox"><div class="mini"><span>Minutos evitados (comparables)</span><strong>' + U.fmtSigned(ag.avoided, 0) + '</strong><em>' + fmt(e.hours, 1) + ' h</em></div>' +
-      '<div class="mini"><span>Producción potencialmente recuperada</span><strong>' + (isN(e.production) ? fmt(e.production, 0) : '—') + '</strong><em>' + esc(e.unit || 'configure tasa') + '</em></div>' +
-      '<div class="mini"><span>Ahorro estimado</span><strong>' + (isN(e.saving) ? fmt(e.saving, 0) + ' ' + esc(e.currency) : '—') + '</strong><em>estimación</em></div>' +
-      '<div class="mini"><span>Impacto neto estimado</span><strong>' + (isN(e.saving) ? fmt(e.saving - cost, 0) + ' ' + esc(e.currency) : '—') + '</strong><em>costos de soluciones implementadas: ' + fmt(cost, 0) + '</em></div></div>';
-  }
-
-  /* ---------------- Pendientes ---------------- */
-  function pendientes() {
-    const rows = S.plan.todos.map((x, i) => { const k = 'todo:' + x.id + ':'; const over = U.isISO(x.due) && x.due < U.todayISO() && x.status !== 'hecha'; return '<tr class="' + (over ? 'over' : '') + '"><td>' + field('', k + 'text', x.text, 'text', { bare: true, ph: 'Actividad' }) + '</td><td>' + field('', k + 'owner', x.owner, 'person', { bare: true }) + '</td><td>' + field('', k + 'priority', x.priority, 'select', { bare: true, list: CFG.PRIORITY }) + '</td><td>' + field('', k + 'due', x.due, 'date', { bare: true }) + (over ? ' <span class="badge b-worse">Vencida</span>' : '') + '</td><td>' + field('', k + 'status', x.status, 'select', { bare: true, list: CFG.TODO_STATUS }) + '</td><td>' + field('', k + 'obs', x.obs, 'text', { bare: true, ph: 'Observaciones' }) + '</td><td>' + iconBtn('trash', 'delTodo', 'Eliminar', { id: x.id }) + '</td></tr>'; }).join('');
-    return card('Lista de pendientes', '<div class="tbl-wrap"><table class="tbl edit"><thead><tr><th>Actividad</th><th>Responsable</th><th>Prioridad</th><th>Fecha límite</th><th>Estado</th><th>Observaciones</th><th></th></tr></thead><tbody>' + (rows || '<tr><td colspan="7" class="muted">Sin pendientes.</td></tr>') + '</tbody></table></div>' + btn('Agregar pendiente', 'addTodo', { icon: 'plus', cls: 'sm' }), { icon: 'check' });
-  }
-
   UI.views.plan = () => {
+    if (!SUBS.some((x) => x[0] === st.sub.plan)) st.sub.plan = 'resumen';
     const sub = st.sub.plan;
-    const body = { resumen, cronograma, diagnostico, problemas, kanban, score, soluciones, escenarios, pendientes }[sub] || resumen;
-    return '<div class="page-h"><div><h1>Plan</h1><p>Gestión del proyecto de mejora continua</p></div></div>' + UI.subtabs('plan', SUBS) + body();
+    const body = RCA.includes(sub) ? UI.views.rca(sub) : ({ resumen, problemas }[sub] || resumen)();
+    return '<div class="page-h"><div><h1>Plan</h1><p>Gestión del proyecto de mejora continua · análisis de causa raíz en 6 pasos</p></div></div>' + UI.subtabs('plan', SUBS) + body;
   };
 
   /* ---------------- Acciones ---------------- */
@@ -4326,23 +4304,434 @@ const Lean = (() => {
     addAct: (el) => { const d = U.byId(S.plan.diagDays, el.dataset.id); d.activities.push({ id: U.uid('a'), text: '', done: false }); App.commit('Actividad'); },
     delAct: async (el) => { const d = U.byId(S.plan.diagDays, el.dataset.id); const a = U.byId(d.activities, el.dataset.a); if (a.text && !(await UI.confirm('¿Quitar la actividad “' + a.text + '”?', { danger: true }))) return; d.activities = d.activities.filter((x) => x.id !== a.id); App.commit('Actividad'); },
     toggleArchived: () => { st.sel.showArchived = !st.sel.showArchived; UI.render(); },
-    addProblem: async (el) => { const t = await UI.prompt('Nuevo problema', 'Título del problema', ''); if (t === null) return; const p = Entities.addProblem(el.dataset.m, t.trim()); App.commit('Problema'); Views.openProblem(p.id, 'general'); },
-    kanbanMove: (el) => { const p = Entities.problem(el.dataset.id); if (Entities.setStatus(p, el.value)) { App.commit('Kanban'); UI.toast('Estado: ' + UI.probStatusName(el.value), 'ok'); } },
-    calNav: (el) => { const base = st.sel.calMonth || U.todayISO().slice(0, 7); let [y, m] = base.split('-').map(Number); m += Number(el.dataset.d); if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } st.sel.calMonth = y + '-' + U.pad(m); UI.render(); },
-    scMode: (el) => { const sc = U.byId(S.scenarios.list, el.dataset.sc); sc.machineMode[el.dataset.m] = el.value; App.commit('Escenario'); },
-    addTodo: () => { S.plan.todos.push({ id: U.uid('t'), text: '', owner: '', priority: 'media', due: '', status: 'pendiente', obs: '' }); App.commit('Pendiente'); },
-    delTodo: async (el) => { if (!(await UI.confirm('¿Eliminar este pendiente?', { danger: true }))) return; S.plan.todos = S.plan.todos.filter((x) => x.id !== el.dataset.id); App.commit('Pendiente'); }
+    addProblem: async (el) => { const t = await UI.prompt('Nuevo problema', 'Título del problema', ''); if (t === null) return; const p = Entities.addProblem(el.dataset.m, t.trim()); App.commit('Problema'); Views.openProblem(p.id, 'general'); }
   });
 
-  /* Arrastre Kanban (mouse). Alternativa accesible: selector en cada tarjeta. */
-  document.addEventListener('dragstart', (ev) => { const c = ev.target.closest && ev.target.closest('[data-drag]'); if (c) { ev.dataTransfer.setData('text/plain', c.dataset.drag); ev.dataTransfer.effectAllowed = 'move'; c.classList.add('dragging'); } });
-  document.addEventListener('dragend', (ev) => { const c = ev.target.closest && ev.target.closest('[data-drag]'); if (c) c.classList.remove('dragging'); });
-  document.addEventListener('dragover', (ev) => { const z = ev.target.closest && ev.target.closest('[data-drop]'); if (z) { ev.preventDefault(); z.classList.add('over'); } });
-  document.addEventListener('dragleave', (ev) => { const z = ev.target.closest && ev.target.closest('[data-drop]'); if (z) z.classList.remove('over'); });
-  document.addEventListener('drop', (ev) => {
-    const z = ev.target.closest && ev.target.closest('[data-drop]'); if (!z) return; ev.preventDefault(); z.classList.remove('over');
-    const p = Entities.problem(ev.dataTransfer.getData('text/plain'));
-    if (p && Entities.setStatus(p, z.dataset.drop)) { App.commit('Kanban'); UI.toast('Estado: ' + UI.probStatusName(z.dataset.drop), 'ok'); }
+})();
+
+
+/* ===== 13b-rca.js ===== */
+/* =====================================================================
+   PESTAÑA PLAN · ANÁLISIS DE CAUSA RAÍZ EN 6 PASOS (planillas F-C-214.00)
+   1 Espina de pescado · 2 Cinco porqués por causa · 3 Matriz de soluciones ·
+   4 Matriz de riesgos · 5 Plan de implementación · 6 Plan de control ·
+   Presentación paso a paso.
+   Los datos viven en S.rca (un análisis por hoja: p. ej. Cutting y Packaging)
+   y se sincronizan como el resto: cada causa, mejora y fila tiene su id.
+   ===================================================================== */
+const Rca = (() => {
+  const isN = U.isNum;
+  /** Las 6 espinas, en el orden de la planilla: tres arriba y tres abajo. */
+  const BR = [
+    { k: 'maquina', n: 'MÁQUINA', top: true }, { k: 'material', n: 'MATERIAL', top: true }, { k: 'metodo', n: 'MÉTODO', top: true },
+    { k: 'ambiente', n: 'MEDIO AMBIENTE' }, { k: 'personal', n: 'MANO DE OBRA' }, { k: 'medicion', n: 'MEDICIÓN' }
+  ];
+  const LV = ['a', 'b', 'c', 'd', 'e'];                 // 1er a 5to porqué
+  const span = (L) => 1 << (4 - L);                      // filas que ocupa cada celda: 16, 8, 4, 2, 1
+  const ROWS = 16;
+  const SCALE = {
+    ef: [{ id: 9, name: 'Alta: 9' }, { id: 6, name: 'Media: 6' }, { id: 3, name: 'Baja: 3' }],
+    fa: [{ id: 9, name: 'Alta: 9' }, { id: 6, name: 'Media: 6' }, { id: 3, name: 'Baja: 3' }],
+    co: [{ id: 3, name: 'Alta: 3' }, { id: 6, name: 'Media: 6' }, { id: 9, name: 'Baja: 9' }],
+    ri: [{ id: 2, name: 'Muy alto: 2' }, { id: 4, name: 'Alto: 4' }, { id: 6, name: 'Medio: 6' }, { id: 8, name: 'Bajo: 8' }, { id: 10, name: 'Muy bajo: 10' }]
+  };
+  const STEPS = [
+    ['espina', 'Espina de pescado', 'fish'], ['porques', '5 porqués', 'list'], ['msol', 'Matriz de soluciones', 'bulb'],
+    ['mriesgo', 'Matriz de riesgos', 'alert'], ['implementacion', 'Plan de implementación', 'calendar'], ['control', 'Plan de control', 'check']
+  ];
+  const t = (s) => String(s == null ? '' : s).trim();
+  const IMPL_F = ['what', 'why', 'who', 'where', 'when', 'how', 'howMuch'];
+  const CTRL_F = ['what', 'why', 'who', 'where', 'when', 'freq', 'resource', 'how', 'data', 'reaction'];
+  const row = (fields) => { const o = { id: U.uid('r') }; fields.forEach((f) => { o[f] = ''; }); return o; };
+
+  function newAnalysis(name) {
+    const a = defaults(); a.id = U.uid('rca'); a.name = name || 'Análisis'; a.created = Date.now();
+    for (let i = 0; i < 15; i++) { a.impl.push(row(IMPL_F)); a.control.push(row(CTRL_F)); }
+    return a;
+  }
+  function defaults() {
+    return { id: '', name: '', problem: '', participants: '', methodology: 'ESPINA DE PESCADO', form: { code: 'F-C-214.00', vigencia: '16-May-25', cancela: '', revision: '' }, causes: [], whys: {}, sol: {}, risk: {}, impl: [], control: [], created: 0 };
+  }
+  /** Completa campos faltantes de un análisis sin tocar lo que ya tiene. */
+  function migrate(a) { const d = defaults(); Object.keys(d).forEach((k) => { if (k !== 'id') a[k] = Migrate.fill(a[k], d[k]); }); return a; }
+
+  const list = () => (Array.isArray(S.rca) ? S.rca : []);
+  function current() {
+    const l = list(); if (!l.length) return null;
+    return U.byId(l, UI.st.sel.rca) || l[0];
+  }
+  const causesOf = (a, k) => a.causes.filter((c) => c.b === k);
+  const filled = (a, k) => causesOf(a, k).filter((c) => t(c.text));
+  const allFilled = (a) => BR.flatMap((b) => filled(a, b.k));
+  const W = (a, cid) => a.whys[cid] || {};
+  const cell = (w, L, i) => t(w[LV[L] + i]);
+  /** Causas raíz de una causa de primer nivel: una por cada fila de 5to porqué con causa raíz escrita. */
+  function roots(a, c) { const w = W(a, c.id); const out = []; for (let r = 0; r < ROWS; r++) if (t(w['r' + r])) out.push({ rk: 'r' + r, text: t(w['r' + r]) }); return out; }
+  const items = (a, cid, rk) => ((a.sol[cid] || {})[rk]) || [];
+  function score(x) { return ['ef', 'fa', 'co', 'ri'].reduce((p, k) => p * (isN(x[k]) ? x[k] : 0), 1); }
+  /** Mejoras marcadas SI, con su causa raíz (para la matriz de riesgos). */
+  function selected(a) {
+    const out = [];
+    allFilled(a).forEach((c) => roots(a, c).forEach((r) => items(a, c.id, r.rk).forEach((x) => { if (x.act === 'SI' && t(x.what)) out.push({ c, r, x }); })));
+    return out;
+  }
+  /** Filas visibles del árbol de porqués: las que tienen algo escrito, las abiertas y la primera. */
+  function visibleRows(w, opened, full) {
+    if (full) return Array.from({ length: ROWS }, (_, i) => i);
+    const v = new Set([0]); (opened || []).forEach((r) => v.add(r));
+    for (let L = 0; L < 5; L++) for (let i = 0; i < ROWS / span(L); i++) if (cell(w, L, i)) v.add(i * span(L));
+    for (let r = 0; r < ROWS; r++) if (t(w['r' + r])) v.add(r);
+    Array.from(v).forEach((r) => { for (let L = 0; L < 5; L++) v.add((r >> (4 - L)) << (4 - L)); });
+    return Array.from(v).sort((x, y) => x - y);
+  }
+
+  /** Lleva a la espina las causas y porqués que estaban en la ficha de un problema. */
+  const BRANCH_OF = { 'maquina': 'maquina', 'material': 'material', 'metodo': 'metodo', 'medio ambiente': 'ambiente', 'mano de obra': 'personal', 'personal': 'personal', 'medicion': 'medicion' };
+  const bkey = (name) => BRANCH_OF[Analisis.norm(name)] || '';
+  function importProblem(a, p) {
+    let nc = 0, nw = 0;
+    const find = (text, b) => a.causes.find((c) => Analisis.norm(c.text) === Analisis.norm(text) && (!b || c.b === b));
+    const add = (b, text, ok) => { let c = find(text, b); if (!c) { c = { id: U.uid('c'), b, text: t(text), ok: !!ok }; a.causes.push(c); nc++; } else if (ok) c.ok = true; return c; };
+    (p.ishikawa && p.ishikawa.branches || []).forEach((br) => { const b = bkey(br.name); if (!b) return; br.causes.forEach((c) => { if (t(c.text) && c.state !== 'descartada') add(b, c.text, c.state === 'verificada'); }); });
+    (p.causeChains || []).forEach((ch) => {
+      if (!t(ch.cause) && !ch.whys.some(t)) return;
+      const text = t(ch.cause) || t(ch.whys[0]);
+      const c = find(text, bkey(ch.m)) || find(text) || add(bkey(ch.m) || 'metodo', text);
+      const w = a.whys[c.id] || (a.whys[c.id] = {});
+      const keys = ['a0', 'b0', 'c0', 'd0', 'e0'];
+      if (keys.some((k) => t(w[k])) || t(w.r0)) return;            // no se pisa lo ya escrito
+      ch.whys.forEach((x, i) => { if (t(x) && keys[i]) w[keys[i]] = t(x); });
+      if (t(ch.root)) w.r0 = t(ch.root);
+      nw++;
+    });
+    if (!t(a.problem)) a.problem = t(p.title);
+    return { nc, nw };
+  }
+  const importable = () => S.problems.filter((p) => (p.ishikawa && p.ishikawa.branches || []).some((b) => b.causes.some((c) => t(c.text))) || (p.causeChains || []).some((c) => t(c.cause) || c.whys.some(t)));
+
+  return { BR, LV, span, ROWS, SCALE, STEPS, IMPL_F, CTRL_F, row, newAnalysis, migrate, list, current, causesOf, filled, allFilled, W, cell, roots, items, score, selected, visibleRows, importProblem, importable, bkey };
+})();
+
+/* ---------- Vistas ---------- */
+(() => {
+  const esc = U.esc, ic = U.icon, isN = U.isNum, R = Rca;
+  const { btn, iconBtn, opts } = UI;
+  const st = UI.st;
+  const t = (s) => String(s == null ? '' : s).trim();
+  const txt = (s) => esc(t(s));
+
+  /* Celdas de planilla: editables o de solo lectura (presentación). */
+  function ta(bind, value, o = {}) {
+    if (o.ro) return '<div class="xl-t">' + txt(value) + '</div>';
+    return '<textarea class="xl-in" rows="1" data-bind="' + esc(bind) + '" data-type="text"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + ' aria-label="' + esc(o.aria || o.ph || 'Celda') + '">' + esc(value || '') + '</textarea>';
+  }
+  function inp(bind, value, o = {}) {
+    if (o.ro) return '<div class="xl-t">' + txt(value) + '</div>';
+    return '<input class="xl-in" type="' + (o.type || 'text') + '" data-bind="' + esc(bind) + '" data-type="' + (o.type === 'date' ? 'date' : 'text') + '" value="' + esc(value || '') + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + ' aria-label="' + esc(o.aria || o.ph || 'Celda') + '">';
+  }
+  /** Celda vacía que crea un registro al escribir (como completar una fila libre de la planilla). */
+  function blank(data, o = {}) {
+    if (o.ro) return '<div class="xl-t"></div>';
+    const attrs = Object.entries(data).map(([k, v]) => ' data-' + k + '="' + esc(v) + '"').join('');
+    if (o.scale) return '<select class="xl-in xl-sel" data-chg="rcaNew"' + attrs + ' aria-label="' + esc(o.aria || 'Valor') + '">' + opts(o.scale, '', { empty: '' }) + '</select>';
+    return '<textarea class="xl-in" rows="1" data-chg="rcaNew"' + attrs + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + ' aria-label="' + esc(o.aria || o.ph || 'Nueva celda') + '"></textarea>';
+  }
+  function sel(bind, value, scale, o = {}) {
+    if (o.ro) return '<div class="xl-t xl-c">' + (isN(value) || value ? esc(value) : '') + '</div>';
+    return '<select class="xl-in xl-sel" data-bind="' + esc(bind) + '" data-type="' + (o.text ? 'select' : 'num') + '" aria-label="' + esc(o.aria || 'Valor') + '">' + opts(scale, isN(value) || value ? value : '', { empty: '' }) + '</select>';
+  }
+
+  /* ---------- Encabezado de formulario (como en la planilla) ---------- */
+  function formHead(a, ro) {
+    const k = 'rca:' + a.id + ':';
+    return '<table class="xl xl-form"><colgroup><col style="width:22%"><col><col><col><col></colgroup><tbody>' +
+      '<tr><td rowspan="4" class="xl-logo"><img src="' + LOGO + '" alt="Simplot Argentina"></td><td colspan="4" class="xl-dark">FORMULARIO</td></tr>' +
+      '<tr><td colspan="4" class="xl-grey b">RUBRO: Analisis de Causa Raiz (5XQ)</td></tr>' +
+      '<tr><td class="xl-grey b">CODIGO</td><td class="xl-grey b">VIGENCIA</td><td class="xl-grey b">CANCELA</td><td class="xl-grey b">REVISION</td></tr>' +
+      '<tr>' + ['code', 'vigencia', 'cancela', 'revision'].map((f) => '<td class="xl-c">' + inp(k + 'form.' + f, a.form[f], { ro, aria: f }) + '</td>').join('') + '</tr></tbody></table>';
+  }
+  function resolutionHead(a, ro) {
+    const k = 'rca:' + a.id + ':';
+    return '<table class="xl xl-res"><colgroup><col style="width:22%"><col></colgroup><tbody><tr><td colspan="2" class="xl-navy">RESOLUCIÓN DE PROBLEMAS</td></tr>' +
+      '<tr><td class="xl-lbl">PARTICIPANTES DEL ANALISIS:</td><td>' + inp(k + 'participants', a.participants, { ro, aria: 'Participantes del análisis' }) + '</td></tr>' +
+      '<tr><td class="xl-lbl">PROBLEMA:</td><td>' + inp(k + 'problem', a.problem, { ro, aria: 'Problema', ph: ro ? '' : 'Descripción del problema (va en la cabeza del pescado)' }) + '</td></tr>' +
+      '<tr><td class="xl-lbl">METODOLOGÍA DE ANÁLISIS</td><td class="b xl-c">' + txt(a.methodology || 'ESPINA DE PESCADO') + '</td></tr></tbody></table>';
+  }
+
+  /* ---------- 1 · Espina de pescado ---------- */
+  function fishBox(a, b, ro, min) {
+    const cs = R.causesOf(a, b.k);
+    const rows = cs.map((c) => {
+      const i = a.causes.indexOf(c);
+      return '<div class="fb-r">' + ta('rca:' + a.id + ':causes.' + i + '.text', c.text, { ro, aria: b.n + ': causa' }) +
+        (ro ? '' : '<button type="button" class="fb-x" data-act="rcaDelCause" data-id="' + a.id + '" data-c="' + c.id + '" title="Quitar causa" aria-label="Quitar causa">×</button>') + '</div>' +
+        '<button type="button" class="fb-ok' + (c.ok ? ' on' : '') + '"' + (ro ? ' disabled' : ' data-act="rcaOk" data-id="' + a.id + '" data-c="' + c.id + '"') + ' title="Causa verificada (OK)" aria-pressed="' + !!c.ok + '">' + (c.ok ? 'OK' : '') + '</button>';
+    });
+    const blanks = ro ? Math.max(0, min - cs.length) : Math.max(1, min - cs.length);
+    for (let i = 0; i < blanks; i++) rows.push('<div class="fb-r">' + blank({ id: a.id, list: 'causes', b: b.k, f: 'text' }, { ro, aria: b.n + ': nueva causa' }) + '</div><span class="fb-ok none"></span>');
+    const label = '<div class="fb-h">' + esc(b.n) + '</div><span></span>';
+    return '<div class="fb-box ' + (b.top ? 'top' : 'bot') + '" data-b="' + b.k + '">' + (b.top ? label : '') + rows.join('') + (b.top ? '' : label) + '</div>';
+  }
+  function fishbone(a, ro) {
+    const top = R.BR.filter((b) => b.top), bot = R.BR.filter((b) => !b.top);
+    // Todas las cajas de una misma fila con la misma cantidad de renglones, como en la planilla.
+    const rowsFor = (bs, min) => Math.max(min, ...bs.map((b) => R.causesOf(a, b.k).length + (ro ? 0 : 1)));
+    const nt = rowsFor(top, 6), nb = rowsFor(bot, 4);
+    return '<div class="fb">' + top.map((b, i) => '<div class="fb-cell" style="grid-column:' + (i + 1) + ';grid-row:1">' + fishBox(a, b, ro, nt) + '</div>').join('') +
+      '<div class="fb-spine" style="grid-column:1 / 4;grid-row:2"><i style="left:10%"></i><i style="left:46%"></i><i style="left:80%"></i></div>' +
+      bot.map((b, i) => '<div class="fb-cell" style="grid-column:' + (i + 1) + ';grid-row:3">' + fishBox(a, b, ro, nb) + '</div>').join('') +
+      '<div class="fb-head" style="grid-column:4;grid-row:1 / 4"><div class="fb-ph">PROBLEMA</div><div class="fb-hd"><span>' + (t(a.problem) ? txt(a.problem) : '<em>Escriba el problema arriba</em>') + '</span></div></div></div>';
+  }
+  function vEspina(a, ro) {
+    return '<div class="xl-sheet">' + formHead(a, ro) + resolutionHead(a, ro) + '<div class="hscroll" data-keep-scroll="fb">' + fishbone(a, ro) + '</div></div>' +
+      (ro ? '' : '<p class="note">Escriba la descripción del problema (va en la cabeza del pescado). En cada espina, una causa potencial por renglón: siempre queda un renglón libre para agregar otra. “OK” marca la causa verificada. Cada causa genera su propio análisis de 5 porqués en el paso 2.</p>' + importBlock(a));
+  }
+  function importBlock(a) {
+    const ps = R.importable(); if (!ps.length) return '';
+    return '<div class="rca-import">' + ic('fish') + '<span>Hay causas y porqués cargados en la ficha de ' + ps.length + ' problema(s). Puede traerlos a esta espina (no se borran de la ficha):</span><select data-chg="rcaImport" data-id="' + a.id + '" aria-label="Traer desde la ficha de un problema">' + opts(ps.map((p) => ({ id: p.id, name: Entities.problemLabel(p) })), '', { empty: 'Traer desde…' }) + '</select></div>';
+  }
+
+  /* ---------- 2 · Cinco porqués ---------- */
+  const WHY_H = ['1er Porqué', '2do Porqué', '3er Porqué', '4to Porqué', '5to Porqué', 'Causa Raíz'];
+  function whyTable(a, c, ro, b) {
+    const w = R.W(a, c.id); const k = 'rca:' + a.id + ':whys.' + c.id + '.';
+    const full = !ro && !!(st.sel.rcaFull || {})[a.id];
+    const vis = R.visibleRows(w, ((st.sel.rcaOpen || {})[c.id]) || [], full);
+    const inBlock = (L, i) => vis.filter((r) => r >= i * R.span(L) && r < (i + 1) * R.span(L));
+    let body = '';
+    vis.forEach((r) => {
+      let tr = '';
+      for (let L = 0; L < 5; L++) {
+        const i = r >> (4 - L); const rs = inBlock(L, i);
+        if (rs[0] !== r) continue;
+        const sib = i ^ 1, canAdd = !ro && L > 0 && i % 2 === 0 && !inBlock(L, sib).length && !!R.cell(w, L - 1, i >> 1);
+        tr += '<td class="xq-w" rowspan="' + rs.length + '">' + ta(k + R.LV[L] + i, w[R.LV[L] + i], { ro, ph: ro ? '' : 'Porque…', aria: WHY_H[L] }) +
+          (canAdd ? '<button type="button" class="xq-add" data-act="rcaOpenRow" data-c="' + c.id + '" data-r="' + (sib * R.span(L)) + '" title="Agregar otra respuesta al ' + esc(WHY_H[L - 1]) + '">+ otra respuesta</button>' : '') + '</td>';
+      }
+      tr += '<td class="xq-r">' + ta(k + 'r' + r, w['r' + r], { ro, ph: ro ? '' : 'Causa raíz', aria: 'Causa raíz' }) + '</td>';
+      body += '<tr>' + tr + '</tr>';
+    });
+    return '<table class="xl xq"><colgroup><col span="5" style="width:16%"><col style="width:20%"></colgroup><thead>' +
+      (b ? '<tr><th colspan="6" class="xq-br">' + esc(b.n) + '</th></tr>' : '') +
+      '<tr><th colspan="6" class="xq-c">Causa de Primer Nivel: ' + txt(c.text) + '</th></tr><tr>' + WHY_H.map((h) => '<th class="xq-h">' + h + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody></table>';
+  }
+  function vPorques(a, ro) {
+    const groups = R.BR.map((b) => ({ b, cs: R.filled(a, b.k) })).filter((g) => g.cs.length);
+    if (!groups.length) return UI.empty('Primero cargue causas en la espina de pescado: cada causa genera aquí su análisis de 5 porqués.', 'fish');
+    const full = !!(st.sel.rcaFull || {})[a.id];
+    return (ro ? '' : '<div class="row-ctl"><label class="chk"><input type="checkbox" data-act="rcaFull" data-id="' + a.id + '"' + (full ? ' checked' : '') + '><span>Mostrar la estructura completa (1 · 2 · 4 · 8 · 16), como en la planilla</span></label><span class="muted small">Con “+ otra respuesta” se abre una rama nueva cuando un porqué tiene más de una respuesta.</span></div>') +
+      '<div class="xl-sheet">' + groups.map((g) => g.cs.map((c, i) => '<div class="hscroll xq-wrap" data-keep-scroll="xq-' + c.id + '">' + whyTable(a, c, ro, i === 0 ? g.b : null) + '</div>').join('')).join('') + '</div>' +
+      (ro ? '' : '<p class="note">La causa de primer nivel se completa sola con lo escrito en la espina. Cada causa raíz escrita aparece como causa verificada en la matriz de soluciones.</p>');
+  }
+
+  /* ---------- 3 · Matriz de soluciones ---------- */
+  function vSoluciones(a, ro) {
+    const k = 'rca:' + a.id + ':';
+    const head = '<thead><tr><th colspan="4" class="xs-none"></th><th class="xs-red">EFECTIVIDAD</th><th class="xs-red">FACILIDAD</th><th class="xs-red">COSTOS</th><th class="xs-red">RIESGOS</th><th class="xs-blue">PUNTAJE GLOBAL</th><th class="xs-blue">ACCIÓN</th></tr>' +
+      '<tr><th class="xs-h">Problema</th><th class="xs-h">Causa verificada</th><th class="xs-h">Mejoras potenciales ¿Qué?</th><th class="xs-h">Tareas específicas ¿Cómo?</th>' +
+      '<th class="xs-sc">Alta: 9<br>Media: 6<br>Baja: 3</th><th class="xs-sc">Alta: 9<br>Media: 6<br>Baja: 3</th><th class="xs-sc">Alta: 3<br>Media: 6<br>Baja: 9</th><th class="xs-sc">Muy Alto: 2<br>Alto: 4<br>Medio: 6<br>Bajo: 8<br>Muy Bajo: 10</th><th class="xs-sc">Seleccionar mejora</th><th class="xs-sc">SI - NO</th></tr></thead>';
+    let body = '';
+    R.BR.forEach((b) => {
+      const cs = R.filled(a, b.k); if (!cs.length) return;
+      body += '<tr><td colspan="10" class="xs-br">' + esc(b.n) + '</td></tr>';
+      cs.forEach((c) => {
+        const rts = R.roots(a, c);
+        if (!rts.length) { body += '<tr class="xs-pend"><td class="xs-p">' + txt(c.text) + '</td><td colspan="9" class="muted-x">Sin causa raíz: complétela en el paso 2 (5 porqués).</td></tr>'; return; }
+        const plan = rts.map((r) => { const its = R.items(a, c.id, r.rk); return { r, its, n: ro ? Math.max(1, its.length) : Math.max(3, its.length + 1) }; });
+        const total = plan.reduce((s, x) => s + x.n, 0);
+        plan.forEach((pl, pi) => {
+          for (let j = 0; j < pl.n; j++) {
+            const x = pl.its[j]; const base = k + 'sol.' + c.id + '.' + pl.r.rk + '.' + j + '.';
+            const nd = { id: a.id, list: 'sol', c: c.id, r: pl.r.rk };
+            let tr = '';
+            if (pi === 0 && j === 0) tr += '<td class="xs-p" rowspan="' + total + '">' + txt(c.text) + '</td>';
+            if (j === 0) tr += '<td class="xs-v" rowspan="' + pl.n + '">' + txt(pl.r.text) + '</td>';
+            if (x) {
+              const sc = R.score(x);
+              tr += '<td>' + ta(base + 'what', x.what, { ro, aria: 'Mejora potencial' }) + '</td><td>' + ta(base + 'how', x.how, { ro, aria: 'Tareas específicas' }) + '</td>' +
+                ['ef', 'fa', 'co', 'ri'].map((f) => '<td class="xs-n">' + sel(base + f, x[f], R.SCALE[f], { ro, aria: f }) + '</td>').join('') +
+                '<td class="xs-n xs-score">' + sc + '</td><td class="xs-n xs-act' + (x.act === 'SI' ? ' si' : x.act === 'NO' ? ' no' : '') + '">' + sel(base + 'act', x.act, [{ id: 'SI', name: 'SI' }, { id: 'NO', name: 'NO' }], { ro, text: true, aria: 'Acción' }) +
+                (ro ? '' : '<button type="button" class="xs-x" data-act="rcaDelItem" data-id="' + a.id + '" data-c="' + c.id + '" data-r="' + pl.r.rk + '" data-i="' + x.id + '" title="Quitar mejora" aria-label="Quitar mejora">×</button>') + '</td>';
+            } else {
+              tr += '<td>' + blank(Object.assign({ f: 'what' }, nd), { ro, aria: 'Nueva mejora potencial' }) + '</td><td>' + blank(Object.assign({ f: 'how' }, nd), { ro, aria: 'Tareas específicas' }) + '</td>' +
+                ['ef', 'fa', 'co', 'ri'].map((f) => '<td class="xs-n">' + blank(Object.assign({ f, num: 1 }, nd), { ro, scale: R.SCALE[f], aria: f }) + '</td>').join('') +
+                '<td class="xs-n xs-score">' + (ro ? '' : '0') + '</td><td class="xs-n">' + blank(Object.assign({ f: 'act' }, nd), { ro, scale: [{ id: 'SI', name: 'SI' }, { id: 'NO', name: 'NO' }], aria: 'Acción' }) + '</td>';
+            }
+            body += '<tr>' + tr + '</tr>';
+          }
+        });
+      });
+    });
+    if (!body) return UI.empty('Primero cargue causas en la espina de pescado y sus causas raíz en los 5 porqués.', 'bulb');
+    return '<div class="xl-sheet"><div class="hscroll" data-keep-scroll="xs"><table class="xl xs"><colgroup><col style="width:12%"><col style="width:16%"><col style="width:19%"><col style="width:11%"><col span="4" style="width:7.5%"><col style="width:6.5%"><col style="width:5.5%"></colgroup>' + head + '<tbody>' + body + '</tbody></table></div></div>' +
+      (ro ? '' : '<p class="note">El problema sale de la espina y la causa verificada, de la causa raíz de los 5 porqués. Cargue una o más mejoras por causa raíz (siempre queda un renglón libre) y pondérelas. Puntaje global = efectividad × facilidad × costos × riesgos (máximo 7.290). Marque SI en las que va a implementar: pasan a la matriz de riesgos.</p>');
+  }
+
+  /* ---------- 4 · Matriz de riesgos ---------- */
+  function vRiesgos(a, ro) {
+    const k = 'rca:' + a.id + ':risk.';
+    const sel0 = R.selected(a);
+    if (!sel0.length) return UI.empty('Marque SI en la columna Acción de la matriz de soluciones: cada mejora elegida aparece aquí con su causa raíz.', 'alert');
+    const groups = []; sel0.forEach((s) => { const g = groups.find((x) => x.c === s.c && x.r.rk === s.r.rk); if (g) g.list.push(s); else groups.push({ c: s.c, r: s.r, list: [s] }); });
+    const body = groups.map((g) => g.list.map((s, j) => {
+      const rk = a.risk[s.x.id] || {};
+      return '<tr>' + (j === 0 ? '<td class="xr-cur" rowspan="' + g.list.length + '">' + txt(g.r.text) + '</td>' : '') + '<td class="xr-sol">' + txt(s.x.what) + '</td>' +
+        ['future', 'failure', 'mitigation'].map((f) => '<td>' + ta(k + s.x.id + '.' + f, rk[f], { ro, aria: f }) + '</td>').join('') + '</tr>';
+    }).join('')).join('');
+    return '<div class="xl-sheet"><div class="hscroll" data-keep-scroll="xr"><table class="xl xr"><colgroup><col span="5" style="width:20%"></colgroup><thead><tr><th>ESTADO ACTUAL</th><th>SOLUCIÓN PROPUESTA</th><th>ESTADO FUTURO</th><th>FALLA POTENCIAL</th><th>ACCIÓN DE MITIGACIÓN</th></tr></thead><tbody>' + body + '</tbody></table></div></div>' +
+      (ro ? '' : '<p class="note">Estado actual: la causa raíz de los 5 porqués. Solución propuesta: cada mejora marcada SI en la matriz de soluciones. Complete el estado futuro esperado, la falla potencial y la acción para mitigarla.</p>');
+  }
+
+  /* ---------- 5 · Plan de implementación ---------- */
+  function vImplementacion(a, ro) {
+    const k = 'rca:' + a.id + ':impl.';
+    const H = [['What', 'Que', '¿Qué acción va a implementar?'], ['Why', 'Porque', '¿Cuál es la causa que quiere eliminar o minimizar?'], ['Who', 'Quien', '¿Quién la va a implementar?'], ['Where', 'Donde', '¿Dónde la va a implementar?'], ['When', 'Cuando', '¿Cuándo la va a implementar?'], ['How ', 'Como ', 'Describa detalles de la acción de implementación'], ['How Much', 'Costo', '¿Cuál es el costo de la acción de implementación?']];
+    const rows = ro ? a.impl.filter((x) => R.IMPL_F.some((f) => t(x[f]))) : a.impl;
+    const body = rows.map((x, i) => { const j = a.impl.indexOf(x); return '<tr><td class="xp-n">' + (i + 1) + (ro ? '' : '<button type="button" class="xp-x" data-act="rcaDelRow" data-id="' + a.id + '" data-list="impl" data-r="' + x.id + '" title="Quitar fila" aria-label="Quitar fila">×</button>') + '</td>' + R.IMPL_F.map((f) => '<td>' + (f === 'when' ? inp(k + j + '.' + f, x[f], { ro, type: 'date', aria: 'Cuándo' }) : ta(k + j + '.' + f, x[f], { ro, aria: f })) + '</td>').join('') + '</tr>'; }).join('');
+    return '<div class="xl-sheet"><div class="hscroll" data-keep-scroll="xp"><table class="xl xp"><colgroup><col style="width:3%"><col span="7" style="width:13.85%"></colgroup><thead><tr><th rowspan="3" class="xp-hash">#</th>' + H.map((h) => '<th class="xp-h1">' + h[0] + '</th>').join('') + '</tr><tr>' + H.map((h) => '<th class="xp-h2">' + h[1] + '</th>').join('') + '</tr><tr>' + H.map((h) => '<th class="xp-q">' + h[2] + '</th>').join('') + '</tr></thead><tbody>' + (body || '<tr><td colspan="8" class="muted-x">Sin acciones cargadas.</td></tr>') + '</tbody></table></div></div>' +
+      (ro ? '' : '<div class="row-ctl">' + btn('Agregar fila', 'rcaAddRow', { icon: 'plus', cls: 'sm', data: { id: a.id, list: 'impl' } }) + '<span class="muted small">Qué: las mejoras seleccionadas y sus acciones de mitigación. Cuándo: fecha de inicio planificada. Cómo: procedimiento o instrucción aplicable. Cuánto: horas-hombre, horas extra, presupuesto.</span></div>');
+  }
+
+  /* ---------- 6 · Plan de control ---------- */
+  function vControl(a, ro) {
+    const k = 'rca:' + a.id + ':control.';
+    const rows = ro ? a.control.filter((x) => R.CTRL_F.some((f) => t(x[f]))) : a.control;
+    const Q = ['¿Qué causa/variable/acción va a controlar?', '¿Porqué es necesario controlar?', '¿Quién la va a controlar?', '¿Dónde la va a controlar? (identifique en el Mapa de Proceso)', '¿Cuándo la va a controlar?', '¿Cada cuanto va a controlar?', '¿Qué recursos (instrumentos) necesita para el control?', 'Describa detalles de la acción de control', '¿Dónde registra los resultados? (CEP, 100%, planillas, etc.)', 'Describa la acción de reacción/contención ante anormalidades'];
+    const body = rows.map((x, i) => { const j = a.control.indexOf(x); return '<tr><td class="xp-n">' + (i + 1) + (ro ? '' : '<button type="button" class="xp-x" data-act="rcaDelRow" data-id="' + a.id + '" data-list="control" data-r="' + x.id + '" title="Quitar fila" aria-label="Quitar fila">×</button>') + '</td>' + R.CTRL_F.map((f) => '<td>' + ta(k + j + '.' + f, x[f], { ro, aria: f }) + '</td>').join('') + '</tr>'; }).join('');
+    return '<div class="xl-sheet"><div class="hscroll" data-keep-scroll="xc"><table class="xl xp xc"><colgroup><col style="width:2.6%"><col span="10" style="width:9.74%"></colgroup><thead>' +
+      '<tr><th rowspan="3" class="xp-hash">#</th><th class="xp-h1">What</th><th class="xp-h1">Why</th><th class="xp-h1">Who</th><th class="xp-h1">Where</th><th class="xp-h1" colspan="2">When</th><th class="xp-h1">Resourse</th><th class="xp-h1">How</th><th class="xp-red">Data</th><th class="xp-red" rowspan="2">Plan de Reacción</th></tr>' +
+      '<tr>' + ['Que', 'Porque', 'Quien', 'Donde', 'Cuando', 'Frecuencia', 'Recurso', 'Como'].map((h) => '<th class="xp-h2">' + h + '</th>').join('') + '<th class="xp-red">Registro</th></tr>' +
+      '<tr>' + Q.map((q) => '<th class="xp-q">' + esc(q) + '</th>').join('') + '</tr></thead><tbody>' + (body || '<tr><td colspan="11" class="muted-x">Sin controles cargados.</td></tr>') + '</tbody></table></div></div>' +
+      (ro ? '' : '<div class="row-ctl">' + btn('Agregar fila', 'rcaAddRow', { icon: 'plus', cls: 'sm', data: { id: a.id, list: 'control' } }) + '<span class="muted small">Qué: los mismos elementos del “Qué” del plan de implementación.</span></div>');
+  }
+
+  const VIEWS = { espina: vEspina, porques: vPorques, msol: vSoluciones, mriesgo: vRiesgos, implementacion: vImplementacion, control: vControl };
+
+  /* ---------- Selector de análisis (como las hojas de la planilla) ---------- */
+  function bar(a) {
+    const l = R.list();
+    return '<div class="rca-bar"><span class="fld-l">Análisis</span>' + (l.length > 1 ? '<select data-chg="rcaPick" aria-label="Elegir análisis">' + opts(l.map((x) => ({ id: x.id, name: x.name || 'Sin nombre' })), a.id) + '</select>' : '<strong>' + esc(a.name || 'Sin nombre') + '</strong>') +
+      btn('Renombrar', 'rcaRename', { icon: 'edit', cls: 'sm ghost', data: { id: a.id } }) + btn('Nuevo análisis', 'rcaNewAnalysis', { icon: 'plus', cls: 'sm ghost' }) + btn('Eliminar', 'rcaDelAnalysis', { icon: 'trash', cls: 'sm ghost danger-t', data: { id: a.id } }) +
+      '<span class="muted small">Un análisis por cada hoja de la planilla (por ejemplo, Cutting y Packaging).</span></div>';
+  }
+  function stepHead(sub) {
+    const i = R.STEPS.findIndex((s) => s[0] === sub);
+    return '<h2 class="rca-title"><span class="rca-n">' + (i + 1) + '</span>' + esc(R.STEPS[i][1]) + '</h2>';
+  }
+  function view(sub) {
+    const a = R.current();
+    if (!a) return '<div class="card"><div class="card-b">' + UI.empty('Todavía no hay un análisis de causa raíz. Cree uno para empezar por la espina de pescado; después puede crear otro por cada sector (por ejemplo, Cutting y Packaging).', 'fish') + '<div class="row-ctl">' + btn('Crear análisis', 'rcaNewAnalysis', { icon: 'plus', cls: 'primary' }) + '</div></div></div>';
+    if (sub === 'presentar') return bar(a) + presenter(a);
+    return bar(a) + '<div class="rca-wide">' + stepHead(sub) + VIEWS[sub](a, false) + '</div>';
+  }
+
+  /* ---------- Presentación paso a paso ---------- */
+  function pages(a) {
+    const out = [];
+    R.STEPS.forEach((s, i) => {
+      if (s[0] === 'porques') {
+        const cs = R.BR.flatMap((b) => R.filled(a, b.k).map((c, j) => ({ c, b: j === 0 ? b : null, bn: b.n })));
+        if (!cs.length) out.push({ step: i, html: () => vPorques(a, true) });
+        cs.forEach((x, j) => out.push({ step: i, sub: 'Causa ' + (j + 1) + ' de ' + cs.length + ' · ' + x.bn, html: () => '<div class="xl-sheet"><div class="hscroll">' + whyTable(a, x.c, true, { n: x.bn }) + '</div></div>' }));
+      } else out.push({ step: i, html: () => VIEWS[s[0]](a, true) });
+    });
+    return out;
+  }
+  function presenter(a) {
+    const ps = pages(a);
+    let p = Math.min(Math.max(0, st.sel.rcaPage || 0), ps.length - 1); st.sel.rcaPage = p;
+    const pg = ps[p]; const s = R.STEPS[pg.step];
+    const dots = R.STEPS.map((x, i) => '<button type="button" class="rp-step' + (i === pg.step ? ' on' : i < pg.step ? ' done' : '') + '" data-act="rcaGoStep" data-s="' + i + '" title="' + esc(x[1]) + '"><b>' + (i + 1) + '</b><span>' + esc(x[1]) + '</span></button>').join('');
+    return '<section class="rca-stage" id="rca-stage"><header class="rp-h"><img src="' + LOGO + '" alt="Simplot Argentina" class="rp-logo"><div class="rp-t"><h2>' + esc(a.name || 'Análisis de causa raíz') + '</h2><p>' + (t(a.problem) ? txt(a.problem) : 'Análisis de causa raíz') + '</p></div><span class="grow"></span>' +
+      '<span class="rp-count">' + (p + 1) + ' / ' + ps.length + '</span>' + iconBtn('chevL', 'rcaPrev', 'Anterior (←)', null, p === 0 ? 'dis' : '') + iconBtn('chevR', 'rcaNext', 'Siguiente (→)', null, p === ps.length - 1 ? 'dis' : '') + iconBtn('fullscreen', 'rcaFullscreen', document.body.classList.contains('rca-full') ? 'Salir de pantalla completa (Esc)' : 'Pantalla completa') + '</header>' +
+      '<nav class="rp-steps">' + dots + '</nav>' +
+      '<div class="rp-body"><h3 class="rca-title"><span class="rca-n">' + (pg.step + 1) + '</span>' + esc(s[1]) + (pg.sub ? '<em>' + esc(pg.sub) + '</em>' : '') + '</h3>' + pg.html() + '</div></section>' +
+      '<p class="note">Use las flechas ← → del teclado o los botones para avanzar paso por paso. En el paso 2 se muestra una causa por pantalla.</p>';
+  }
+
+  UI.views.rca = view;
+
+  /* ---------- Acciones ---------- */
+  const A = (el) => U.byId(R.list(), el.dataset.id);
+  function exitFull() { document.body.classList.remove('rca-full'); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { /* nada */ } }
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('rca-full')) { document.body.classList.remove('rca-full'); App.requestRender(); } });
+  function move(d) {
+    const a = R.current(); if (!a) return;
+    const n = pages(a).length; const p = Math.min(Math.max(0, (st.sel.rcaPage || 0) + d), n - 1);
+    if (p === st.sel.rcaPage) return; st.sel.rcaPage = p; UI.render();
+    const b = document.querySelector('.rp-body'); if (b) b.scrollTop = 0;
+    const stg = document.getElementById('rca-stage'); if (stg && !document.body.classList.contains('rca-full')) stg.scrollIntoView({ block: 'nearest' });
+  }
+  document.addEventListener('keydown', (ev) => {
+    if (st.tab !== 'plan' || st.sub.plan !== 'presentar' || st.modal.length || st.presentation) return;
+    const tg = ev.target; if (tg && ['INPUT', 'TEXTAREA', 'SELECT'].includes(tg.tagName)) return;
+    if (ev.key === 'ArrowRight' || ev.key === 'PageDown') { ev.preventDefault(); move(1); }
+    if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); move(-1); }
+    if (ev.key === 'Escape' && document.body.classList.contains('rca-full')) { exitFull(); App.requestRender(); }
+  });
+
+  Object.assign(UI.actions, {
+    rcaNewAnalysis: async () => {
+      const name = await UI.prompt('Nuevo análisis de causa raíz', 'Nombre (por ejemplo, el sector: Cutting, Packaging)', R.list().length ? '' : 'Análisis 1');
+      if (name === null) return;
+      if (!Array.isArray(S.rca)) S.rca = [];
+      const a = R.newAnalysis(t(name) || 'Análisis ' + (R.list().length + 1)); S.rca.push(a); st.sel.rca = a.id;
+      if (!['espina', 'porques', 'msol', 'mriesgo', 'implementacion', 'control', 'presentar'].includes(st.sub.plan)) st.sub.plan = 'espina';
+      App.commit('Análisis de causa raíz');
+    },
+    rcaRename: async (el) => { const a = A(el); const n = await UI.prompt('Renombrar análisis', 'Nombre', a.name); if (n === null || !t(n)) return; a.name = t(n); App.commit('Análisis de causa raíz'); },
+    rcaDelAnalysis: async (el) => {
+      const a = A(el);
+      if (!(await UI.confirm('¿Eliminar el análisis “' + (a.name || 'Sin nombre') + '” con sus 6 pasos?', { danger: true, ok: 'Eliminar', detail: 'Se crea una versión previa para poder recuperarlo desde Respaldos y versiones.' }))) return;
+      await App.snapshot('Antes de eliminar análisis: ' + a.name, 'Completo');
+      S.rca = S.rca.filter((x) => x.id !== a.id); st.sel.rca = ''; App.commit('Análisis de causa raíz');
+    },
+    rcaPick: (el) => { st.sel.rca = el.value; st.sel.rcaPage = 0; UI.render(); },
+    rcaNew: (el) => {
+      const a = A(el); if (!a) return; const d = el.dataset;
+      let v = el.value; if (d.num) v = v === '' ? null : Number(v);
+      if (v === '' || v === null) return;
+      if (d.list === 'causes') { a.causes.push({ id: U.uid('c'), b: d.b, text: String(v).trim(), ok: false }); App.commit('Espina de pescado'); return; }
+      if (d.list === 'sol') {
+        const bc = a.sol[d.c] || (a.sol[d.c] = {}); const arr = bc[d.r] || (bc[d.r] = []);
+        const x = { id: U.uid('m'), what: '', how: '', ef: null, fa: null, co: null, ri: null, act: '' }; x[d.f] = typeof v === 'string' ? v.trim() : v; arr.push(x);
+        App.commit('Matriz de soluciones');
+      }
+    },
+    rcaDelCause: async (el) => {
+      const a = A(el); const c = U.byId(a.causes, el.dataset.c); if (!c) return;
+      const w = a.whys[c.id] || {}; const has = Object.values(w).some((x) => t(x)) || Object.values(a.sol[c.id] || {}).some((l) => l.length);
+      if (has && !(await UI.confirm('¿Quitar la causa “' + t(c.text) + '”?', { danger: true, ok: 'Quitar', detail: 'También se quitan sus 5 porqués y las mejoras cargadas en la matriz de soluciones.' }))) return;
+      Object.values(a.sol[c.id] || {}).forEach((l) => l.forEach((x) => { delete a.risk[x.id]; }));
+      a.causes = a.causes.filter((x) => x.id !== c.id); delete a.whys[c.id]; delete a.sol[c.id]; App.commit('Espina de pescado');
+    },
+    rcaOk: (el) => { const a = A(el); const c = U.byId(a.causes, el.dataset.c); c.ok = !c.ok; App.commit('Espina de pescado'); },
+    rcaImport: (el) => {
+      const a = A(el); const p = Entities.problem(el.value); if (!p) return;
+      const r = R.importProblem(a, p); App.commit('Espina de pescado');
+      UI.toast(r.nc || r.nw ? 'Se trajeron ' + r.nc + ' causa(s) y ' + r.nw + ' análisis de porqués de “' + Entities.problemLabel(p) + '”.' : 'Esas causas ya estaban en la espina.', r.nc || r.nw ? 'ok' : 'info', 5000);
+    },
+    rcaOpenRow: (el) => { const o = st.sel.rcaOpen || (st.sel.rcaOpen = {}); const l = o[el.dataset.c] || (o[el.dataset.c] = []); l.push(Number(el.dataset.r)); UI.render(); },
+    rcaFull: (el) => { const o = st.sel.rcaFull || (st.sel.rcaFull = {}); o[el.dataset.id] = el.checked; UI.render(); },
+    rcaDelItem: async (el) => {
+      const a = A(el); const arr = (a.sol[el.dataset.c] || {})[el.dataset.r] || []; const x = U.byId(arr, el.dataset.i); if (!x) return;
+      if (t(x.what) && !(await UI.confirm('¿Quitar la mejora “' + t(x.what) + '”?', { danger: true, ok: 'Quitar' }))) return;
+      a.sol[el.dataset.c][el.dataset.r] = arr.filter((y) => y.id !== x.id); delete a.risk[x.id]; App.commit('Matriz de soluciones');
+    },
+    rcaAddRow: (el) => { const a = A(el); a[el.dataset.list].push(R.row(el.dataset.list === 'impl' ? R.IMPL_F : R.CTRL_F)); App.commit(el.dataset.list === 'impl' ? 'Plan de implementación' : 'Plan de control'); },
+    rcaDelRow: async (el) => {
+      const a = A(el); const l = el.dataset.list; const x = U.byId(a[l], el.dataset.r); if (!x) return;
+      if (Object.keys(x).some((k) => k !== 'id' && t(x[k])) && !(await UI.confirm('¿Quitar esta fila?', { danger: true, ok: 'Quitar' }))) return;
+      a[l] = a[l].filter((y) => y.id !== x.id); App.commit(l === 'impl' ? 'Plan de implementación' : 'Plan de control');
+    },
+    rcaPrev: () => move(-1), rcaNext: () => move(1),
+    rcaGoStep: (el) => { const a = R.current(); const i = pages(a).findIndex((p) => p.step === Number(el.dataset.s)); if (i >= 0) { st.sel.rcaPage = i; UI.render(); } },
+    rcaFullscreen: () => {
+      if (document.body.classList.contains('rca-full')) { exitFull(); UI.render(); return; }
+      document.body.classList.add('rca-full'); const de = document.documentElement;
+      try { if (de.requestFullscreen) de.requestFullscreen().catch(() => { /* queda como vista ampliada dentro de la ventana */ }); } catch (e) { /* idem */ }
+      UI.render();
+    }
   });
 })();
 
@@ -4425,7 +4814,7 @@ const Lean = (() => {
     if (!isN(i)) { const t = U.todayISO(); i = days.findIndex((d) => d.date === t); if (i < 0) i = Math.max(0, days.findIndex((d) => d.activities.some((a) => !a.done))); st.sel.dayIdx = i; }
     const d = days[i];
     return '<div class="row-ctl daynav">' + btn('Día anterior', 'dayNav', { icon: 'chevL', cls: 'big ghost', data: { d: -1 }, disabled: i === 0 }) + '<strong>Día ' + d.n + ' de ' + days.length + (d.date ? ' · ' + U.fmtDate(d.date) : '') + '</strong>' + btn('Día siguiente', 'dayNav', { icon: 'chevR', cls: 'big ghost', data: { d: 1 }, disabled: i === days.length - 1 }) + '</div>' +
-      '<div class="field-card">' + Views.dayCard(d, true) + '</div><p class="note">Los cambios se sincronizan con Plan › Diagnóstico.</p>';
+      '<div class="field-card">' + Views.dayCard(d, true) + '</div>';
   }
 
   function bitacora() {
@@ -5953,8 +6342,8 @@ const Reports = (() => {
       field('Meta de Disponibilidad (%)', 'settings:x:availGoal', S.settings.availGoal, 'pct', { hint: 'vacío = sin meta' }) + field('Umbral de desvío FY27 (%)', 'settings:x:deviationThreshold', S.settings.deviationThreshold, 'pct', { hint: 'alerta de deterioro' }) + field('Tolerancia de estabilidad (± %)', 'settings:x:stableTolerance', S.settings.stableTolerance, 'pct', { hint: '0 = estabilidad exacta' }) +
       field('Fuente de valor actual (campo)', 'settings:x:currentSource', S.settings.currentSource, 'select', { list: [{ id: 'manual', name: 'Valor actual manual' }, { id: 'last', name: 'Última semana observada' }, { id: 'avg4', name: 'Promedio de 4 semanas' }] }) +
       field('Fuente de pérdidas del ranking', 'settings:x:rankSource', S.settings.rankSource, 'select', { list: [{ id: 'fy26', name: 'FY26' }, { id: 'fy27', name: 'FY27' }, { id: 'campo', name: 'Campo' }] }) + field('Tamaño de cuadrícula del layout', 'settings:x:gridSize', S.settings.gridSize, 'int') + '</div>' +
-      '<p class="note">La tolerancia de estabilidad define cuándo un cambio se considera estable; el umbral de desvío define la alerta de deterioro. Son parámetros distintos: una variación menor al umbral puede igualmente ser un deterioro (▲) y se muestra su magnitud absoluta. El ranking por minutos de pérdida y las fases se configuran en Plan.</p>' +
-      '<div class="row-ctl">' + btn('Ver ranking por pérdidas', 'navTo', { cls: 'sm ghost', data: { nav: 'tab:plan:score' } }) + btn('Configurar cronograma y pasos', 'navTo', { cls: 'sm ghost', data: { nav: 'tab:plan:cronograma' } }) + btn('Personalizar Inicio', 'customizeDash', { cls: 'sm ghost' }) + '</div>';
+      '<p class="note">La tolerancia de estabilidad define cuándo un cambio se considera estable; el umbral de desvío define la alerta de deterioro. Son parámetros distintos: una variación menor al umbral puede igualmente ser un deterioro (▲) y se muestra su magnitud absoluta. La fuente del ranking ordena los problemas prioritarios de Inicio y de Plan › Problemas.</p>' +
+      '<div class="row-ctl">' + btn('Personalizar Inicio', 'customizeDash', { cls: 'sm ghost' }) + '</div>';
     if (tab === 'maquinas') b = Entities.machinesSorted().map((m) => '<fieldset class="fgroup mborder" style="--mc:' + m.color + '"><legend>' + UI.dot(m.color) + esc(m.name) + ' <em class="muted small">color permanente ' + m.color + '</em></legend><div class="grid4">' + field('Nombre', 'machine:' + m.id + ':name', m.name, 'text') + field('Descripción', 'machine:' + m.id + ':desc', m.desc, 'text') + field('Horas operativas/semana', 'machine:' + m.id + ':opHoursWeek', m.opHoursWeek, 'num', { hint: 'opcional' }) + field('Costo por minuto (override)', 'machine:' + m.id + ':econ.costPerMin', m.econ.costPerMin, 'num', { hint: 'opcional' }) + '</div><div class="chips">' + Entities.linesOf(m.id).map((l) => '<label class="fld inline-f"><span class="fld-l">Línea</span>' + field('', 'line:' + l.id + ':name', l.name, 'text', { bare: true, aria: 'Nombre de línea' }) + '</label>').join('') + btn('Línea', 'setAddLine', { icon: 'plus', cls: 'sm ghost', data: { m: m.id } }) + '</div></fieldset>').join('') + '<p class="note">Renombrar no altera identificadores internos, relaciones ni historial. Para mover o eliminar elementos use la pestaña Planta.</p>';
     if (tab === 'economia') b = '<div class="grid4">' + field('Moneda', 'settings:x:econ.currency', S.settings.econ.currency, 'text') + field('Costo evitable por minuto', 'settings:x:econ.costPerMin', S.settings.econ.costPerMin, 'num') + field('Producción recuperable por minuto', 'settings:x:econ.prodRate', S.settings.econ.prodRate, 'num') + field('Unidad de producción', 'settings:x:econ.prodUnit', S.settings.econ.prodUnit, 'text') + '</div><p class="note">Módulo opcional. No se exigen datos económicos. Una sola moneda para todos los cálculos.</p>';
     if (tab === 'datos') b = '<p class="warn">' + ic('shield') + esc(CFG.STORAGE_NOTE) + '</p><p>La aplicación no realiza solicitudes de red, no usa telemetría ni servicios externos. Almacenamiento activo: <strong>' + esc({ idb: 'IndexedDB', ls: 'localStorage', memory: 'memoria temporal (sin persistencia)' }[Store.mode]) + '</strong>.</p>' +
@@ -6614,7 +7003,7 @@ const Cloud = (() => {
   }
 
   /* Exposición controlada para pruebas automatizadas (no modifica datos por sí misma). */
-  window.PPP = { get S() { return S; }, set S(v) { S = v; }, U, CFG, Calc, Score, SPC, Store, Backup, Valid, Migrate, Entities, App, UI, Charts, Chart, Layout, Reports, Views, Sol, Ideas, Analisis, Lean, Disp, Sync, Cloud, defaultState, newProblem, boot };
+  window.PPP = { get S() { return S; }, set S(v) { S = v; }, U, CFG, Calc, Score, SPC, Store, Backup, Valid, Migrate, Entities, App, UI, Charts, Chart, Layout, Reports, Views, Sol, Ideas, Analisis, Lean, Rca, Disp, Sync, Cloud, defaultState, newProblem, boot };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 
