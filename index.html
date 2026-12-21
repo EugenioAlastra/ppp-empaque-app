@@ -657,6 +657,18 @@ body.presenting { overflow: hidden; }
   .report.pboard .pl-cell svg { max-height: 60mm; }
   .report.pboard .tbl-wrap, .report.pboard table { max-width: 100%; overflow: visible; }
   .report.pboard .legend { font-size: 8pt; }
+  /* Cada gráfico se dibuja al ancho de la hoja elegida y con las filas que entran (ver PAGE en 16b). */
+  .report.pboard.pb-portrait .a3-fig svg { max-height: 222mm; }
+  .report.pboard.pb-portrait .pb-g { grid-template-columns: minmax(0, 1fr) !important; }
+  .report.pboard.pb-portrait .pb-g > div:empty { display: none; }
+  .report.pboard.pb-portrait .pb-g .a3-fig svg, .report.pboard.pb-portrait .pb-g svg.gantt { max-height: 105mm; }
+  .report.pboard.pb-landscape .a3-fig svg { max-height: 140mm; }
+  .report.pboard .pb-s h3 { break-after: avoid; page-break-after: avoid; }
+  .report.pboard .pb-s.pb-flow { break-inside: auto; page-break-inside: auto; }
+  .report.pboard .pl-m h4 { break-after: avoid; page-break-after: avoid; }
+  .report.pboard .pl-cell { break-inside: avoid; page-break-inside: avoid; }
+  .report.pboard .pl-cell svg { max-height: none; }
+  .report.pboard .pl-row { gap: 10px; }
 }
 
 /* Sesiones superpuestas */
@@ -1148,7 +1160,7 @@ function defaultState() {
     meta: { created: Date.now(), updated: Date.now(), rev: 0, lastBackup: null },
     settings: {
       weeksPerYear: 52, projectStart: '', fy27Start: '2026-08-30', fy27Cutoff: '',
-      deviationThreshold: 10, stableTolerance: 0, availGoal: null, presTitle: '', presItems: null, rankWeights: { score: 50, loss: 50 }, rankSource: 'fy26',
+      deviationThreshold: 10, stableTolerance: 0, availGoal: null, presTitle: '', presItems: null, presOrient: 'portrait', rankWeights: { score: 50, loss: 50 }, rankSource: 'fy26',
       currentSource: 'manual', econ: { currency: 'ARS', costPerMin: null, prodRate: null, prodUnit: '' },
       snap: true, gridSize: 10
     },
@@ -2262,12 +2274,20 @@ const Chart = (() => {
    * rows: [{id,label,nav,segments:[{value,color,tip}], faded}] ; panels extra: [{title, render(row,i,x0,w,y,h)}]
    */
   function hrows(rows, o = {}) {
+    // Si no entran todas las filas (por ejemplo, en una hoja impresa), se muestran las primeras
+    // o.maxRows y una fila final con el resumen de las que quedaron afuera.
+    let more = null;
+    if (o.maxRows && rows.length > o.maxRows) {
+      const rest = rows.slice(o.maxRows - 1); rows = rows.slice(0, o.maxRows - 1);
+      const sum = U.sum(rest, (r) => U.sum(r.segments.filter((x) => isN(x.value)), (x) => x.value));
+      more = o.moreLabel ? o.moreLabel(rest.length, sum, rest) : '+' + rest.length + ' más';
+    }
     const W = o.width || 700, labelW = Math.min(o.labelW || 200, W * 0.36), rowH = o.rowH || 30, top = 26, bottom = 26;
     const panels = o.panels || [];
     const panelW = panels.length ? Math.min(o.panelW || 180, (W - labelW) * 0.36) : 0;
     const gap = panels.length ? 36 : 0;
     const mainW = W - labelW - 12 - panels.length * (panelW + gap) - 8 - (o.valueLabel && panels.length ? 58 : 0);
-    const H = top + rows.length * rowH + bottom;
+    const H = top + (rows.length + (more ? 1 : 0)) * rowH + bottom;
     const tot = rows.map((r) => U.sum(r.segments.filter((s) => s.value > 0), (s) => s.value));
     const neg = rows.map((r) => U.sum(r.segments.filter((s) => s.value < 0), (s) => s.value));
     const sc = nice(Math.min(0, ...neg, o.min !== undefined ? o.min : 0), Math.max(0, ...tot, o.max || 0), Math.max(3, Math.floor(mainW / 90)));
@@ -2300,6 +2320,10 @@ const Chart = (() => {
       }
       s += '</g>';
     });
+    if (more) {
+      const y = top + rows.length * rowH + rowH / 2;
+      s += '<text class="' + SUB + ' c-more" x="' + x0 + '" y="' + y + '" dominant-baseline="middle" font-style="italic">' + esc(more) + '</text>';
+    }
     // Paneles adicionales alineados por fila (por ejemplo, % acumulado del Pareto).
     panels.forEach((p, k) => {
       const px = x0 + mainW + 8 + gap + k * (panelW + gap);
@@ -2499,6 +2523,8 @@ const Charts = (() => {
     if (src === 'campo') { const r = UI.fRange(); const ev = Calc.events({ problemId: p.id, scope: 'all', from: r.from, to: r.to }); return ev.length ? U.sum(ev, Calc.lineMin) : null; }
     return isN(p.fy26) ? p.fy26 : null;
   }
+  /** Texto de la fila final cuando un Pareto no entra completo: cuántos problemas faltan y cuánto suman. */
+  const moreProb = (unit, total, dec) => (n, sum) => '+' + n + ' problema' + (n === 1 ? '' : 's') + ' más · ' + fmt(sum, dec) + ' ' + unit + (total > 0 ? ' · ' + fmt(sum / total * 100, 0) + ' % del total' : '');
   const unitOf = (src) => src === 'fy27' ? 'min/sem' : src === 'campo' ? 'min-línea' : 'min/año';
 
   /* ---------------- 15.1 Pareto ---------------- */
@@ -2515,7 +2541,7 @@ const Charts = (() => {
       segments: [{ value: x.value, color: Entities.machineColor(x.p.machineId), tip: x.label + ': ' + fmt(x.value, 1) + ' ' + unitOf(src) + ' · ' + fmt(x.pct, 1) + ' % · acumulado ' + fmt(x.cum, 1) + ' %' + (x.inGroup ? ' · grupo prioritario 80 %' : '') }]
     }));
     const width = W(o);
-    const svg = Chart.hrows(rows, { width, unit: unitOf(src), label: title, panels: [{ title: '% acumulado', render: Chart.cumPanel((r) => r.cum) }], valueLabel: (r, v) => fmt(v, src === 'fy27' ? 1 : 0) + ' · ' + fmt(par.items.find((x) => x.id === r.id).pct, 0) + '%' });
+    const svg = Chart.hrows(rows, { width, unit: unitOf(src), label: title, maxRows: o.maxRows, moreLabel: moreProb(unitOf(src), par.total, src === 'fy27' ? 1 : 0), panels: [{ title: '% acumulado', render: Chart.cumPanel((r) => r.cum) }], valueLabel: (r, v) => fmt(v, src === 'fy27' ? 1 : 0) + ' · ' + fmt(par.items.find((x) => x.id === r.id).pct, 0) + '%' });
     const table = Chart.table(['Problema', 'Máquina', 'Pérdidas (' + unitOf(src) + ')', '% individual', '% acumulado', 'Grupo 80 %'],
       par.items.map((x) => [{ html: '<a href="#" data-nav="' + navP(x.p) + '">' + esc(pl(x.p)) + '</a>' }, mName(x.p.machineId), fmt(x.value, 1), fmt(x.pct, 1) + ' %', fmt(x.cum, 1) + ' %', x.inGroup ? 'Sí' : 'No']));
     const lg = Chart.legend(UI.fMachines().map((m) => ({ label: m.name, color: m.color })));
@@ -2690,14 +2716,14 @@ const Charts = (() => {
   function progressPhases(o = {}) {
     const title = 'Avance por fase';
     const rows = S.plan.phases.map((ph) => { const pr = Calc.phaseProgress(ph); return { label: ph.name, pr, segments: [{ value: isN(pr.pct) ? pr.pct : 0, color: '#268BDA', tip: ph.name + ': ' + (isN(pr.pct) ? fmt(pr.pct, 0) + ' % (' + pr.done + '/' + pr.total + ')' : 'sin actividades vinculadas') }] }; });
-    const svg = Chart.hrows(rows, { width: W(o), unit: '% completado', max: 100, label: title, valueLabel: (r) => isN(r.pr.pct) ? fmt(r.pr.pct, 0) + ' %' : 'sin actividades' });
+    const svg = Chart.hrows(rows, { width: W(o), maxRows: o.maxRows, moreLabel: (n) => '+' + n + ' problemas más', unit: '% completado', max: 100, label: title, valueLabel: (r) => isN(r.pr.pct) ? fmt(r.pr.pct, 0) + ' %' : 'sin actividades' });
     return { title, svg, table: Chart.table(['Fase', 'Completado', 'Ítems'], rows.map((r) => [r.label, isN(r.pr.pct) ? fmt(r.pr.pct, 0) + ' %' : '—', r.pr.done + '/' + r.pr.total])), note: 'Avance según pasos de problemas y actividades efectivamente completados; no se calcula por transcurso del tiempo.' };
   }
   function progressProblems(o = {}) {
     const title = 'Avance por problema (pasos completados)';
     const ps = UI.fProblems(); if (!ps.length) return { title, empty: 'Sin problemas identificados.' };
     const rows = ps.map((p) => ({ label: pl(p), nav: navP(p), segments: [{ value: Calc.stepsPct(p), color: Entities.machineColor(p.machineId), tip: pl(p) + ': ' + fmt(Calc.stepsPct(p), 0) + ' %' }] })).sort((a, b) => b.segments[0].value - a.segments[0].value);
-    return { title, svg: Chart.hrows(rows, { width: W(o), unit: '%', max: 100, label: title, valueLabel: (r, v) => fmt(v, 0) + ' %' }), table: Chart.table(['Problema', 'Avance'], rows.map((r) => [r.label, fmt(r.segments[0].value, 0) + ' %'])), legend: Chart.legend(UI.fMachines().map((m) => ({ label: m.name, color: m.color }))) };
+    return { title, svg: Chart.hrows(rows, { width: W(o), maxRows: o.maxRows, moreLabel: (n) => '+' + n + ' problemas más', unit: '%', max: 100, label: title, valueLabel: (r, v) => fmt(v, 0) + ' %' }), table: Chart.table(['Problema', 'Avance'], rows.map((r) => [r.label, fmt(r.segments[0].value, 0) + ' %'])), legend: Chart.legend(UI.fMachines().map((m) => ({ label: m.name, color: m.color }))) };
   }
   function diagHours(o = {}) {
     const title = 'Diagnóstico · horas planificadas vs reales';
@@ -2751,7 +2777,7 @@ const Charts = (() => {
     if (!ms.length) return { title, empty: 'Sin problemas con FY26 y FY27.' };
     ms.sort((a, b) => b.var.abs - a.var.abs || U.cmpStr(pl(a.p), pl(b.p)));
     const rows = ms.map((m) => ({ label: m.status.sym + ' ' + pl(m.p), nav: navP(m.p), segments: [{ value: m.var.abs, color: stColor(m.status.code), tip: pl(m.p) + ': ' + U.fmtSigned(m.var.abs, 1) + ' min/sem' + (isN(m.var.pct) ? ' (' + U.fmtSigned(m.var.pct, 1) + ' %)' : ' (desde cero)') + ' · ' + m.status.label }] }));
-    const svg = Chart.hrows(rows, { width: W(o), unit: 'Δ min/sem (positivo = más pérdidas)', label: title, valueLabel: (r, v) => U.fmtSigned(v, 1) });
+    const svg = Chart.hrows(rows, { width: W(o), maxRows: o.maxRows, moreLabel: (n) => '+' + n + ' problemas más', unit: 'Δ min/sem (positivo = más pérdidas)', label: title, valueLabel: (r, v) => U.fmtSigned(v, 1) });
     return { title, svg, table: Chart.table(['Problema', 'Máquina', 'Δ min/sem', 'Δ %', 'Estado'], ms.map((m) => [pl(m.p), mName(m.p.machineId), U.fmtSigned(m.var.abs, 1), isN(m.var.pct) ? U.fmtSigned(m.var.pct, 1) + ' %' : 'No calculable', m.status.sym + ' ' + m.status.label])), legend: Chart.legend([{ label: '▲ Empeoró', color: CFG.SEM.worse }, { label: '■ Estable', color: CFG.SEM.stable }, { label: '▼ Mejoró', color: CFG.SEM.better }]), note: 'Ordenado de peor a mejor. Tolerancia de estabilidad: ±' + fmt(S.settings.stableTolerance, 1) + ' %.' };
   }
   function pareto27(o = {}) {
@@ -2762,7 +2788,7 @@ const Charts = (() => {
     const rows = par.items.map((x) => ({ id: x.id, label: x.label, nav: navP(x.m.p), faded: !x.inGroup, cum: x.cum,
       segments: [{ value: x.value, color: Entities.machineColor(x.m.p.machineId), tip: x.label + ' · FY27: ' + fmt(x.value, 1) + ' min/sem · acumulado ' + fmt(x.cum, 1) + ' %' }],
       marker: { value: x.m.B, tip: x.label + ' · referencia FY26: ' + fmt(x.m.B, 1) + ' min/sem' }, m: x.m }));
-    const svg = Chart.hrows(rows, { width: W(o), unit: 'min/sem', label: title, panels: [{ title: '% acumulado FY27', render: Chart.cumPanel((r) => r.cum) }], valueLabel: (r) => fmt(r.m.A, 1) + (isN(r.m.var.pct) ? ' (' + U.fmtSigned(r.m.var.pct, 0) + '%)' : '') });
+    const svg = Chart.hrows(rows, { width: W(o), unit: 'min/sem', label: title, maxRows: o.maxRows, moreLabel: moreProb('min/sem', par.total, 1), panels: [{ title: '% acumulado FY27', render: Chart.cumPanel((r) => r.cum) }], valueLabel: (r) => fmt(r.m.A, 1) + (isN(r.m.var.pct) ? ' (' + U.fmtSigned(r.m.var.pct, 0) + '%)' : '') });
     return { title, svg, table: Chart.table(['Problema', 'FY27', 'FY26', 'Variación %', '% acumulado'], par.items.map((x) => [x.label, fmt(x.value, 1), fmt(x.m.B, 1), isN(x.m.var.pct) ? U.fmtSigned(x.m.var.pct, 1) + ' %' : '—', fmt(x.cum, 1) + ' %'])), legend: Chart.legend([{ label: 'FY27 (color de máquina)', color: '#438FE3' }, { label: 'Marca FY26 (contorno contrastante)', color: '#E8EFF7' }]) };
   }
   function scatterFY(o = {}) {
@@ -2839,7 +2865,7 @@ const Charts = (() => {
     const list = rk.byLoss.slice(0, o.limit || 15);
     const rows = list.map((r) => ({ label: r.rank + '. ' + pl(r.p), nav: navP(r.p), segments: [
       { value: r.value, color: Entities.machineColor(r.p.machineId), tip: pl(r.p) + ' · ' + mName(r.p.machineId) + ': ' + fmt(r.value, 1) + ' ' + u }] }));
-    const svg = Chart.hrows(rows, { width: W(o), unit: u, label: title, valueLabel: (r, v) => fmt(v, rk.source === 'fy27' ? 1 : 0) });
+    const svg = Chart.hrows(rows, { width: W(o), maxRows: o.maxRows, moreLabel: (n) => '+' + n + ' problemas más', unit: u, label: title, valueLabel: (r, v) => fmt(v, rk.source === 'fy27' ? 1 : 0) });
     const table = Chart.table(['#', 'Problema', 'Máquina', 'Pérdidas (' + u + ')', 'Índice 0–100'], rk.byLoss.map((r) => [r.rank, { html: '<a href="#" data-nav="' + navP(r.p) + '">' + esc(pl(r.p)) + '</a>' }, mName(r.p.machineId), fmt(r.value, 1), fmt(r.nl, 1)]));
     return { title, svg, table, rk, legend: Chart.legend(UI.fMachines().map((m) => ({ label: m.name, color: m.color }))), sub: 'Fuente: ' + rk.label, note: 'Prioridad según minutos de pérdida únicamente. ' + rk.byLoss.length + ' problema(s) con datos' + (UI.filtersActive() ? ' según filtros activos' : '') + '.' + (rk.pending.length ? ' ' + rk.pending.length + ' problema(s) sin pérdidas en esta fuente.' : '') };
   }
@@ -2965,7 +2991,8 @@ const Charts = (() => {
       const ls = Entities.linesOf(m.id);
       const ev = S.events.filter((e) => e.machineId === m.id && Calc.inRange(e.date, rg.from, rg.to));
       const nl = ev.filter((e) => !(e.lineIds || []).length); if (nl.length) noLine.push(m.name + ' ' + fmt(U.sum(nl, (e) => e.minutes), 0) + ' min');
-      const cw = Math.max(260, Math.floor((width - 16 * (ls.length - 1)) / Math.max(1, ls.length)));
+      const cols = Math.max(1, Math.min(ls.length, o.cols || ls.length));
+      const cw = Math.max(260, Math.floor((width - 16 * (cols - 1)) / cols));
       const cells = ls.map((l) => {
         const by = {};
         ev.filter((e) => (e.lineIds || []).includes(l.id)).forEach((e) => { const k = e.problemId || '__none'; by[k] = (by[k] || 0) + (Number(e.minutes) || 0); });
@@ -2978,11 +3005,11 @@ const Charts = (() => {
           par.items.forEach((x) => trows.push([m.name, l.name, x.label, fmt(x.value, 0), fmt(x.pct, 1) + ' %', fmt(x.cum, 1) + ' %', x.inGroup ? 'Sí' : '']));
           body = '<p class="pl-sum">' + nIn + ' de ' + par.items.length + ' problema(s) = ' + fmt(par.items.filter((x) => x.inGroup).slice(-1)[0].cum, 0) + ' % de ' + fmt(par.total, 0) + ' min</p>' +
             Chart.hrows(par.items.map((x) => ({ id: x.id, label: x.label, nav: x.p ? navP(x.p) + ':registros:' + l.id : undefined, faded: !x.inGroup, segments: [{ value: x.value, color: m.color, tip: m.name + ' · ' + l.name + ' · ' + x.label + ': ' + fmt(x.value, 0) + ' min · ' + fmt(x.pct, 1) + ' % · acumulado ' + fmt(x.cum, 1) + ' %' }] })),
-              { width: cw, labelW: Math.min(150, cw * 0.45), rowH: 34, unit: 'min', label: m.name + ' ' + l.name, valueLabel: (r, v) => fmt(v, 0) });
+              { width: cw, labelW: Math.min(150, cw * 0.45), rowH: 34, unit: 'min', label: m.name + ' ' + l.name, valueLabel: (r, v) => fmt(v, 0), maxRows: o.lineRows, moreLabel: moreProb('min', par.total, 0) });
         }
         return '<div class="pl-cell"><h5>' + esc(l.name) + '</h5>' + body + '</div>';
       }).join('');
-      return '<div class="pl-m">' + (all ? '<h4>' + UI.dot(m.color) + esc(m.name) + '</h4>' : '') + '<div class="pl-row" style="grid-template-columns:repeat(' + Math.max(1, ls.length) + ',minmax(0,1fr))">' + (cells || '<p class="muted small">La máquina no tiene líneas cargadas.</p>') + '</div></div>';
+      return '<div class="pl-m">' + (all ? '<h4>' + UI.dot(m.color) + esc(m.name) + '</h4>' : '') + '<div class="pl-row" style="grid-template-columns:repeat(' + Math.max(1, Math.min(ls.length, o.cols || ls.length)) + ',minmax(0,1fr))">' + (cells || '<p class="muted small">La máquina no tiene líneas cargadas.</p>') + '</div></div>';
     }).join('');
     if (!any) return { title, empty: 'Sin paradas de campo con línea asignada' + (S.filters.periods.length ? ' en el período.' : '.') };
     return {
@@ -5526,7 +5553,15 @@ const Disp = (() => {
   const itemName = (id) => (SECTIONS[id] ? SECTIONS[id].name : Charts.item(id).name);
 
   /** Tablero de presentación: una página clara, la misma en pantalla y al imprimir. */
-  function board() {
+  /** Hoja de impresión del tablero: vertical (predeterminada) u horizontal. */
+  const orient = () => (S.settings.presOrient === 'landscape' ? 'landscape' : 'portrait');
+  /* Medidas para que cada gráfico entre en una hoja A4 (dibujado a este ancho y escalado al de la hoja):
+     vertical 182 × 264 mm útiles, horizontal 277 × 188 mm. rows = filas máximas de barras horizontales. */
+  const PAGE = { portrait: { width: 760, rows: 26, cols: 2, lineRows: 6 }, landscape: { width: 1060, rows: 15, cols: 4, lineRows: 6 } };
+
+  /** Tablero de presentación: el mismo en pantalla y al imprimir. o.print ajusta los gráficos a la hoja. */
+  function board(o = {}) {
+    const pg = o.print ? PAGE[orient()] : null;
     const ps = Entities.activeProblems();
     const ag = Calc.aggregate(ps, null);
     const { g, r } = dispRows(); const plant = r[r.length - 1];
@@ -5565,8 +5600,10 @@ const Disp = (() => {
     const one = (id) => {
       if (R[id]) return R[id]();
       if (!Charts.REG[Charts.item(id).id]) return '';
-      const ch = Charts.getItem(id, { width: 1060 });
-      return sec(ch.title || itemName(id), ch.empty ? '<p class="r-note">' + esc(ch.empty) + '</p>' : '<div class="a3-fig">' + (ch.legend || '') + ch.svg + '</div>' + (ch.sub ? '<p class="r-note">' + esc(ch.sub) + '</p>' : ''));
+      const ch = Charts.getItem(id, pg ? { width: pg.width, maxRows: pg.rows, cols: pg.cols, lineRows: pg.lineRows } : { width: 1060 });
+      // El Pareto por línea es una grilla de tarjetas: puede seguir en la hoja siguiente, sin cortar tarjetas.
+      const flow = Charts.item(id).id === 'g_pareto_lines';
+      return sec(ch.title || itemName(id), ch.empty ? '<p class="r-note">' + esc(ch.empty) + '</p>' : '<div class="a3-fig">' + (ch.legend || '') + ch.svg + '</div>' + (ch.sub ? '<p class="r-note">' + esc(ch.sub) + '</p>' : ''), flow ? 'pb-flow' : '');
     };
     // Las secciones de media página consecutivas se muestran de a dos, como en el diseño original.
     const its = items(); let html = '';
@@ -5574,7 +5611,7 @@ const Disp = (() => {
       const h = SECTIONS[its[i]] && SECTIONS[its[i]].half, h2 = SECTIONS[its[i + 1]] && SECTIONS[its[i + 1]].half;
       if (h && h2) { html += '<div class="pb-g">' + one(its[i]) + one(its[i + 1]) + '</div>'; i++; } else if (h) html += '<div class="pb-g">' + one(its[i]) + '<div></div></div>'; else html += one(its[i]);
     }
-    return '<article class="report pboard"><header class="a3-h"><div><span class="r-kicker">PPP EMPAQUE · REDUCCIÓN DE PARADAS</span><h2>' + esc(S.settings.presTitle || 'Estado del proyecto') + '</h2></div><span class="a3-date">' + U.fmtDate(U.todayISO()) + '</span></header>' +
+    return '<article class="report pboard' + (pg ? ' pb-' + orient() : '') + '"><header class="a3-h"><div><span class="r-kicker">PPP EMPAQUE · REDUCCIÓN DE PARADAS</span><h2>' + esc(S.settings.presTitle || 'Estado del proyecto') + '</h2></div><span class="a3-date">' + U.fmtDate(U.todayISO()) + '</span></header>' +
       (html || '<p class="r-note">El tablero está vacío. Agregue contenido en "Contenido del tablero".</p>') +
       '<p class="r-note">Disponibilidad con planta 24 h; solo descuenta paradas asignadas a problemas. Campo = estimación sobre minutos observados.</p></article>';
   }
@@ -5600,9 +5637,10 @@ const Disp = (() => {
       '<div class="row-ctl">' + btn('Agregar actividad', 'ppAdd', { icon: 'plus', cls: 'sm' }) + '<span class="muted small">La planificación que quiera mostrar: etapas, reuniones, pruebas, entregas. Las vencidas sin terminar se ven en rojo.</span></div>';
   }
 
-  UI.views.presentacion = () => '<div class="page-h"><div><h1>Presentación</h1><p>Tablero para mostrar en pantalla o imprimir en una hoja horizontal</p></div><div class="row-ctl">' +
+  UI.views.presentacion = () => '<div class="page-h"><div><h1>Presentación</h1><p>Tablero para mostrar en pantalla o imprimir en hojas A4</p></div><div class="row-ctl">' +
     btn('Pantalla completa', 'pbFull', { icon: 'present', cls: 'ghost' }) + btn('Imprimir / PDF', 'pbPrint', { icon: 'print', cls: 'primary' }) + '</div></div>' +
-    '<div class="grid2 tight">' + field('Título del tablero', 'settings:x:presTitle', S.settings.presTitle, 'text', { ph: 'Estado del proyecto' }) + field('Meta de Disponibilidad (%)', 'settings:x:availGoal', S.settings.availGoal, 'pct', { ph: 'sin meta' }) + '</div>' +
+    '<div class="grid3 tight">' + field('Título del tablero', 'settings:x:presTitle', S.settings.presTitle, 'text', { ph: 'Estado del proyecto' }) + field('Meta de Disponibilidad (%)', 'settings:x:availGoal', S.settings.availGoal, 'pct', { ph: 'sin meta' }) +
+    field('Hoja del PDF', 'settings:x:presOrient', orient(), 'select', { list: [{ id: 'portrait', name: 'A4 vertical' }, { id: 'landscape', name: 'A4 horizontal' }] }) + '</div>' +
     '<div class="preview-wrap pb-wrap" id="pb-wrap">' + '<button type="button" class="pb-exit" data-act="pbExit" title="Salir de pantalla completa (Esc)">' + ic('x') + 'Salir</button>' + board() + '</div>' +
     card('Contenido del tablero', contentEditor(), { icon: 'list' }) +
     card('Cómo se calcula la Disponibilidad', dispCalc(), { icon: 'activity' }) +
@@ -5615,7 +5653,7 @@ const Disp = (() => {
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && document.body.classList.contains('pb-full')) exitFull(); });
 
   Object.assign(UI.actions, {
-    pbPrint: () => Reports.printHtml(board(), S.settings.presTitle || 'Estado del proyecto', { landscape: true }),
+    pbPrint: () => Reports.printHtml(board({ print: true }), S.settings.presTitle || 'Estado del proyecto', { landscape: orient() === 'landscape' }),
     pbFull: () => { document.body.classList.add('pb-full'); const de = document.documentElement; try { if (de.requestFullscreen) de.requestFullscreen().catch(() => { /* queda como vista ampliada dentro de la ventana */ }); } catch (e) { /* idem */ } },
     pbExit: () => exitFull(),
     pbAdd: (el) => { const a = items().slice(); a.push(el.dataset.id); setItems(a); App.commit('Tablero'); },
