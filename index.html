@@ -773,6 +773,9 @@ textarea.xl-in { text-align: center; }
 .xl-sheet .xq-r .xl-in, .xq-r .xl-t { font-weight: 700; }
 .xq-add { display: block; margin: 0 auto 4px; border: 1px dashed #8A7AA6; background: #fff; color: #5F497A; border-radius: 4px; font-size: 11px; padding: 1px 6px; cursor: pointer; opacity: .45; }
 .xq-w:hover .xq-add, .xq-add:focus { opacity: 1; }
+.xq-del { display: block; margin: 4px auto 0; border: 0; background: none; color: #9B1C2A; font-size: 11px; padding: 1px 6px; cursor: pointer; opacity: .45; }
+.xq-w:hover .xq-del, .xq-del:focus { opacity: 1; text-decoration: underline; }
+@media print { .xq-add, .xq-del { display: none !important; } }
 /* Matriz de soluciones */
 .xs { min-width: 1180px; }
 .xs-none { border: 0 !important; background: transparent; }
@@ -4395,6 +4398,10 @@ const Rca = (() => {
   /** Causas raíz de una causa de primer nivel: una por cada fila de 5to porqué con causa raíz escrita. */
   function roots(a, c) { const w = W(a, c.id); const out = []; for (let r = 0; r < ROWS; r++) if (t(w['r' + r])) out.push({ rk: 'r' + r, text: t(w['r' + r]) }); return out; }
   const items = (a, cid, rk) => ((a.sol[cid] || {})[rk]) || [];
+  /** Hay algo escrito en los 5 porqués de la causa (algún porqué o causa raíz). */
+  const hasWhys = (a, c) => Object.values(W(a, c.id)).some((v) => t(v));
+  /** La mejora tiene algún dato cargado (qué, cómo, ponderaciones o acción). */
+  const itemFilled = (x) => !!(x && (t(x.what) || t(x.how) || ['ef', 'fa', 'co', 'ri'].some((k) => isN(x[k])) || t(x.act)));
   function score(x) { return ['ef', 'fa', 'co', 'ri'].reduce((p, k) => p * (isN(x[k]) ? x[k] : 0), 1); }
   /** Mejoras marcadas SI, con su causa raíz (para la matriz de riesgos). */
   function selected(a) {
@@ -4410,6 +4417,14 @@ const Rca = (() => {
     for (let r = 0; r < ROWS; r++) if (t(w['r' + r])) v.add(r);
     Array.from(v).forEach((r) => { for (let L = 0; L < 5; L++) v.add((r >> (4 - L)) << (4 - L)); });
     return Array.from(v).sort((x, y) => x - y);
+  }
+
+  /** Claves de la rama que empieza en el porqué L, bloque i (ese porqué, los siguientes y sus causas raíz). */
+  function branchKeys(L, i) {
+    const out = [], r0 = i * span(L), r1 = r0 + span(L);
+    for (let M = L; M < 5; M++) for (let j = r0 / span(M); j < r1 / span(M); j++) out.push(LV[M] + j);
+    for (let r = r0; r < r1; r++) out.push('r' + r);
+    return out;
   }
 
   /** Lleva a la espina las causas y porqués que estaban en la ficha de un problema. */
@@ -4436,7 +4451,7 @@ const Rca = (() => {
   }
   const importable = () => S.problems.filter((p) => (p.ishikawa && p.ishikawa.branches || []).some((b) => b.causes.some((c) => t(c.text))) || (p.causeChains || []).some((c) => t(c.cause) || c.whys.some(t)));
 
-  return { BR, LV, span, ROWS, SCALE, STEPS, IMPL_F, CTRL_F, row, newAnalysis, migrate, list, current, causesOf, filled, allFilled, W, cell, roots, items, score, selected, visibleRows, importProblem, importable, bkey };
+  return { BR, LV, span, ROWS, SCALE, STEPS, IMPL_F, CTRL_F, row, newAnalysis, migrate, list, current, causesOf, filled, allFilled, W, cell, roots, items, branchKeys, hasWhys, itemFilled, score, selected, visibleRows, importProblem, importable, bkey };
 })();
 
 /* ---------- Vistas ---------- */
@@ -4533,7 +4548,9 @@ const Rca = (() => {
         if (rs[0] !== r) continue;
         const sib = i ^ 1, canAdd = !ro && L > 0 && i % 2 === 0 && !inBlock(L, sib).length && !!R.cell(w, L - 1, i >> 1);
         tr += '<td class="xq-w" rowspan="' + rs.length + '">' + ta(k + R.LV[L] + i, w[R.LV[L] + i], { ro, ph: ro ? '' : 'Porque…', aria: WHY_H[L] }) +
-          (canAdd ? '<button type="button" class="xq-add" data-act="rcaOpenRow" data-c="' + c.id + '" data-r="' + (sib * R.span(L)) + '" title="Agregar otra respuesta al ' + esc(WHY_H[L - 1]) + '">+ otra respuesta</button>' : '') + '</td>';
+          (canAdd ? '<button type="button" class="xq-add" data-act="rcaOpenRow" data-c="' + c.id + '" data-r="' + (sib * R.span(L)) + '" title="Agregar otra respuesta al ' + esc(WHY_H[L - 1]) + '">+ otra respuesta</button>' : '') +
+          // Las respuestas agregadas con "+ otra respuesta" se pueden quitar (con todo lo que cuelga de ellas).
+          (!ro && !full && L > 0 && i % 2 === 1 ? '<button type="button" class="xq-del" data-act="rcaDelBranch" data-id="' + a.id + '" data-c="' + c.id + '" data-l="' + L + '" data-i="' + i + '" title="Quitar esta respuesta" aria-label="Quitar esta respuesta">× quitar</button>' : '') + '</td>';
       }
       tr += '<td class="xq-r">' + ta(k + 'r' + r, w['r' + r], { ro, ph: ro ? '' : 'Causa raíz', aria: 'Causa raíz' }) + '</td>';
       body += '<tr>' + tr + '</tr>';
@@ -4559,12 +4576,13 @@ const Rca = (() => {
       '<th class="xs-sc">Alta: 9<br>Media: 6<br>Baja: 3</th><th class="xs-sc">Alta: 9<br>Media: 6<br>Baja: 3</th><th class="xs-sc">Alta: 3<br>Media: 6<br>Baja: 9</th><th class="xs-sc">Muy Alto: 2<br>Alto: 4<br>Medio: 6<br>Bajo: 8<br>Muy Bajo: 10</th><th class="xs-sc">Seleccionar mejora</th><th class="xs-sc">SI - NO</th></tr></thead>';
     let body = '';
     R.BR.forEach((b) => {
-      const cs = R.filled(a, b.k); if (!cs.length) return;
+      // En la presentación (ro) solo aparecen las causas raíz con mejoras cargadas.
+      const cs = R.filled(a, b.k).filter((c) => !ro || R.roots(a, c).some((r) => R.items(a, c.id, r.rk).some(R.itemFilled))); if (!cs.length) return;
       body += '<tr><td colspan="10" class="xs-br">' + esc(b.n) + '</td></tr>';
       cs.forEach((c) => {
-        const rts = R.roots(a, c);
+        const rts = R.roots(a, c).filter((r) => !ro || R.items(a, c.id, r.rk).some(R.itemFilled));
         if (!rts.length) { body += '<tr class="xs-pend"><td class="xs-p">' + txt(c.text) + '</td><td colspan="9" class="muted-x">Sin causa raíz: complétela en el paso 2 (5 porqués).</td></tr>'; return; }
-        const plan = rts.map((r) => { const its = R.items(a, c.id, r.rk); return { r, its, n: ro ? Math.max(1, its.length) : Math.max(3, its.length + 1) }; });
+        const plan = rts.map((r) => { const its = R.items(a, c.id, r.rk).filter((x) => !ro || R.itemFilled(x)); return { r, its, n: ro ? its.length : Math.max(3, its.length + 1) }; });
         const total = plan.reduce((s, x) => s + x.n, 0);
         plan.forEach((pl, pi) => {
           for (let j = 0; j < pl.n; j++) {
@@ -4589,7 +4607,7 @@ const Rca = (() => {
         });
       });
     });
-    if (!body) return UI.empty('Primero cargue causas en la espina de pescado y sus causas raíz en los 5 porqués.', 'bulb');
+    if (!body) return UI.empty(ro ? 'Todavía no hay mejoras cargadas en la matriz de soluciones.' : 'Primero cargue causas en la espina de pescado y sus causas raíz en los 5 porqués.', 'bulb');
     return '<div class="xl-sheet"><div class="hscroll" data-keep-scroll="xs"><table class="xl xs"><colgroup><col style="width:12%"><col style="width:16%"><col style="width:19%"><col style="width:11%"><col span="4" style="width:7.5%"><col style="width:6.5%"><col style="width:5.5%"></colgroup>' + head + '<tbody>' + body + '</tbody></table></div></div>' +
       (ro ? '' : '<p class="note">El problema sale de la espina y la causa verificada, de la causa raíz de los 5 porqués. Cargue una o más mejoras por causa raíz (siempre queda un renglón libre) y pondérelas. Puntaje global = efectividad × facilidad × costos × riesgos (máximo 7.290). Marque SI en las que va a implementar: pasan a la matriz de riesgos.</p>');
   }
@@ -4657,8 +4675,9 @@ const Rca = (() => {
     const out = [];
     R.STEPS.forEach((s, i) => {
       if (s[0] === 'porques') {
-        const cs = R.BR.flatMap((b) => R.filled(a, b.k).map((c, j) => ({ c, b: j === 0 ? b : null, bn: b.n })));
-        if (!cs.length) out.push({ step: i, html: () => vPorques(a, true) });
+        // Solo las causas con algún porqué escrito; las vacías no se presentan.
+        const cs = R.BR.flatMap((b) => R.filled(a, b.k).filter((c) => R.hasWhys(a, c)).map((c) => ({ c, bn: b.n })));
+        if (!cs.length) out.push({ step: i, html: () => UI.empty('Todavía no hay 5 porqués completados.', 'fish') });
         cs.forEach((x, j) => out.push({ step: i, sub: 'Causa ' + (j + 1) + ' de ' + cs.length + ' · ' + x.bn, html: () => '<div class="xl-sheet"><div class="hscroll">' + whyTable(a, x.c, true, { n: x.bn }) + '</div></div>' }));
       } else out.push({ step: i, html: () => VIEWS[s[0]](a, true) });
     });
@@ -4739,6 +4758,19 @@ const Rca = (() => {
       UI.toast(r.nc || r.nw ? 'Se trajeron ' + r.nc + ' causa(s) y ' + r.nw + ' análisis de porqués de “' + Entities.problemLabel(p) + '”.' : 'Esas causas ya estaban en la espina.', r.nc || r.nw ? 'ok' : 'info', 5000);
     },
     rcaOpenRow: (el) => { const o = st.sel.rcaOpen || (st.sel.rcaOpen = {}); const l = o[el.dataset.c] || (o[el.dataset.c] = []); l.push(Number(el.dataset.r)); UI.render(); },
+    rcaDelBranch: async (el) => {
+      const a = A(el); const cid = el.dataset.c, L = Number(el.dataset.l), i = Number(el.dataset.i);
+      const w = a.whys[cid] || {}; const keys = R.branchKeys(L, i); const used = keys.filter((x) => t(w[x]));
+      if (used.length) {
+        const rks = keys.filter((x) => x[0] === 'r' && t(w[x]) && (((a.sol[cid] || {})[x]) || []).length);
+        if (!(await UI.confirm('¿Quitar esta respuesta y todo lo que sigue de ella?', { danger: true, ok: 'Quitar', detail: 'Se borran ' + used.length + ' casillero(s) escritos' + (rks.length ? ' y las mejoras cargadas para esa causa raíz en la matriz de soluciones' : '') + '.' }))) return;
+      }
+      keys.forEach((x) => { if (x in w) w[x] = ''; });
+      keys.filter((x) => x[0] === 'r').forEach((rk) => { const its = (a.sol[cid] || {})[rk]; if (its && its.length) { its.forEach((y) => { delete a.risk[y.id]; }); a.sol[cid][rk] = []; } });
+      const o = (st.sel.rcaOpen || {}); const r0 = i * R.span(L), r1 = r0 + R.span(L);
+      if (o[cid]) o[cid] = o[cid].filter((r) => r < r0 || r >= r1);
+      if (used.length) App.commit('5 porqués'); else UI.render();
+    },
     rcaFull: (el) => { const o = st.sel.rcaFull || (st.sel.rcaFull = {}); o[el.dataset.id] = el.checked; UI.render(); },
     rcaDelItem: async (el) => {
       const a = A(el); const arr = (a.sol[el.dataset.c] || {})[el.dataset.r] || []; const x = U.byId(arr, el.dataset.i); if (!x) return;
