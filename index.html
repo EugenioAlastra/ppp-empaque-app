@@ -846,6 +846,25 @@ body.rca-full .rca-stage { position: fixed; inset: 0; z-index: 9000; width: auto
 .rp-pdf .xq-wrap { margin-bottom: 10px; }
 .rp-pdf, .rp-pdf * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
+/* Planillas del Plan: los textos ocupan el ancho de su celda y las palabras que no entran se
+   dividen en sílabas con guion, como en los libros (idioma español del documento). */
+.xl-sheet .xl-t, .xl-sheet textarea.xl-in { text-align: justify; text-align-last: center; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+.xl-sheet .xl-res .xl-t, .xl-sheet .xl-res textarea.xl-in { text-align-last: left; }
+.xl-sheet th, .xl-sheet td { hyphens: auto; -webkit-hyphens: auto; }
+/* Fechas dd/mm/aaaa con calendario */
+.xl-date { position: relative; display: flex; align-items: center; }
+.xl-date .xl-in { flex: 1; min-width: 0; }
+.xl-pick { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+.xl-cal { flex: none; border: 0; background: transparent; color: #5B6B7E; cursor: pointer; padding: 2px 4px; display: inline-flex; }
+.xl-cal svg { width: 14px; height: 14px; }
+.xl-cal:hover { color: #1F6FD1; }
+@media print { .xl-cal { display: none !important; } }
+/* Matriz de soluciones en la presentación y el PDF: sin ancho mínimo ni barra de desplazamiento
+   (todo entra) y encabezados que no se cortan. */
+.rp-body .xs, .rp-pdf .xs { min-width: 0; }
+.rp-body .hscroll, .rp-pdf .hscroll { padding-right: 0 !important; }
+.xs-red, .xs-blue { font-size: 11px; letter-spacing: -0.1px; padding: 5px 2px !important; }
+
 </style>
 </head>
 <body>
@@ -3420,6 +3439,13 @@ const UI = (() => {
       val = r.value;
       if (el.dataset.required && val === null) { el.classList.add('invalid'); toast('Este valor es obligatorio.', 'error'); return; }
     } else if (type === 'date') { val = el.value && U.isISO(el.value) ? el.value : ''; }
+    else if (type === 'dmy') {
+      // Fecha escrita a la argentina (dd/mm/aaaa); se guarda como aaaa-mm-dd.
+      const v = el.value.trim(); const m = v.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2}|\d{4})$/);
+      const iso = m ? (m[3].length === 2 ? '20' + m[3] : m[3]) + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0') : '';
+      if (v && !(iso && U.isISO(iso) && U.fmtDate(iso) !== '—' && new Date(iso + 'T12:00:00').getDate() === Number(m[1]))) { el.classList.add('invalid'); el.setAttribute('aria-invalid', 'true'); toast('Fecha no válida: escríbala como dd/mm/aaaa (por ejemplo, 22/12/2026). No se guardó el cambio.', 'error'); return; }
+      val = iso;
+    }
     else val = el.value;
     el.classList.remove('invalid'); el.removeAttribute('aria-invalid'); el.title = '';
     if (type === 'person') Entities.rememberPerson(val);
@@ -4480,6 +4506,14 @@ const Rca = (() => {
     return '<textarea class="xl-in" rows="1" data-bind="' + esc(bind) + '" data-type="text"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + ' aria-label="' + esc(o.aria || o.ph || 'Celda') + '">' + esc(value || '') + '</textarea>';
   }
   function inp(bind, value, o = {}) {
+    if (o.type === 'date') {
+      // Fechas a la argentina: se muestran y escriben como dd/mm/aaaa, con calendario al costado.
+      const d = U.isISO(value) ? U.fmtDate(value) : '';
+      if (o.ro) return '<div class="xl-t">' + d + '</div>';
+      return '<div class="xl-date"><input class="xl-in" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" data-bind="' + esc(bind) + '" data-type="dmy" value="' + d + '" aria-label="' + esc(o.aria || 'Fecha') + '">' +
+        '<input class="xl-pick" type="date" tabindex="-1" aria-hidden="true" data-bind="' + esc(bind) + '" data-type="date" value="' + esc(U.isISO(value) ? value : '') + '">' +
+        '<button type="button" class="xl-cal" data-act="rcaCal" title="Elegir en el calendario" aria-label="Elegir en el calendario">' + ic('calendar') + '</button></div>';
+    }
     if (o.ro) return '<div class="xl-t">' + txt(value) + '</div>';
     return '<input class="xl-in" type="' + (o.type || 'text') + '" data-bind="' + esc(bind) + '" data-type="' + (o.type === 'date' ? 'date' : 'text') + '" value="' + esc(value || '') + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + ' aria-label="' + esc(o.aria || o.ph || 'Celda') + '">';
   }
@@ -4810,6 +4844,7 @@ const Rca = (() => {
       await App.snapshot('Antes de eliminar análisis: ' + a.name, 'Completo');
       S.rca = S.rca.filter((x) => x.id !== a.id); st.sel.rca = ''; App.commit('Análisis de causa raíz');
     },
+    rcaCal: (el) => { const p = el.parentNode.querySelector('.xl-pick'); try { p.showPicker(); } catch (e) { p.focus(); p.click(); } },
     rcaPick: (el) => { st.sel.rca = el.value; st.sel.rcaPage = 0; UI.render(); },
     rcaNew: (el) => {
       const a = A(el); if (!a) return; const d = el.dataset;
