@@ -846,11 +846,11 @@ body.rca-full .rca-stage { position: fixed; inset: 0; z-index: 9000; width: auto
 .rp-pdf .xq-wrap { margin-bottom: 10px; }
 .rp-pdf, .rp-pdf * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
-/* Planillas del Plan: los textos ocupan el ancho de su celda y las palabras que no entran se
-   dividen en sílabas con guion, como en los libros (idioma español del documento). */
-.xl-sheet .xl-t, .xl-sheet textarea.xl-in { text-align: justify; text-align-last: center; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
-.xl-sheet .xl-res .xl-t, .xl-sheet .xl-res textarea.xl-in { text-align-last: left; }
-.xl-sheet th, .xl-sheet td { hyphens: auto; -webkit-hyphens: auto; }
+/* Planillas del Plan: textos alineados a la izquierda, con el mismo espacio entre palabras y sin
+   dividir palabras. Los encabezados y los números siguen centrados. */
+.xl-sheet .xl-t, .xl-sheet textarea.xl-in { text-align: left; text-align-last: auto; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
+.xl-sheet .xs-n .xl-t, .xl-sheet .xs-n .xl-in, .xl-sheet .xp-n, .xl-sheet input.xl-in { text-align: center; }
+.xl-sheet th { hyphens: manual; }
 /* Fechas dd/mm/aaaa con calendario */
 .xl-date { position: relative; display: flex; align-items: center; }
 .xl-date .xl-in { flex: 1; min-width: 0; }
@@ -864,6 +864,23 @@ body.rca-full .rca-stage { position: fixed; inset: 0; z-index: 9000; width: auto
 .rp-body .xs, .rp-pdf .xs { min-width: 0; }
 .rp-body .hscroll, .rp-pdf .hscroll { padding-right: 0 !important; }
 .xs-red, .xs-blue { font-size: 11px; letter-spacing: -0.1px; padding: 5px 2px !important; }
+
+/* Plan › Resumen */
+.rs-head { margin: 4px 0 12px; } .rs-head h2 { font-size: 20px; margin: 0; } .rs-head p { margin: 3px 0 0; color: var(--ink2); }
+.rs-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.rs-step { display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; align-items: center; gap: 2px 10px; text-align: left; background: var(--card3); border: 1px solid var(--line); border-left: 4px solid var(--line2); border-radius: 8px; padding: 10px 12px; color: var(--ink); cursor: pointer; font: inherit; }
+.rs-step:hover { border-color: var(--line2); }
+.rs-step.ok { border-left-color: #45C49A; } .rs-step.run { border-left-color: #E5BD40; }
+.rs-n { grid-row: 1 / 3; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line2); font-weight: 700; }
+.rs-step.ok .rs-n { background: #45C49A; color: #0B1A2B; border-color: #45C49A; } .rs-step.run .rs-n { background: #E5BD40; color: #0B1A2B; border-color: #E5BD40; }
+.rs-t { display: flex; flex-direction: column; min-width: 0; } .rs-t em { font-style: normal; font-size: 12px; color: var(--ink2); }
+.rs-v { font-weight: 700; font-size: 18px; }
+.rs-step .badge { grid-column: 3; justify-self: end; }
+.rs-todo { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.rs-todo li { display: flex; gap: 10px; align-items: baseline; } .rs-todo .linklike { flex: none; font-weight: 700; }
+.badge.b-ok { color: #45C49A; border-color: rgba(69,196,154,.5); background: rgba(69,196,154,.1); }
+.badge.b-run { color: #E5BD40; border-color: rgba(229,189,64,.5); background: rgba(229,189,64,.1); }
+.badge.b-bad { color: #FF8A96; border-color: rgba(255,138,150,.5); background: rgba(255,138,150,.1); }
 
 </style>
 </head>
@@ -4311,29 +4328,8 @@ const Lean = (() => {
   const SUBS = [['resumen', 'Resumen', 'activity'], ['problemas', 'Problemas', 'list'], ['espina', '1 · Espina de pescado', 'fish'], ['porques', '2 · 5 porqués', 'list'], ['msol', '3 · Matriz de soluciones', 'bulb'], ['mriesgo', '4 · Matriz de riesgos', 'alert'], ['implementacion', '5 · Plan de implementación', 'calendar'], ['control', '6 · Plan de control', 'check'], ['presentar', 'Presentar', 'present']];
   const RCA = ['espina', 'porques', 'msol', 'mriesgo', 'implementacion', 'control', 'presentar'];
 
-  /* ---------------- Resumen ---------------- */
-  function resumen() {
-    const ps = Entities.activeProblems();
-    const pr = Calc.progress(ps);
-    const ag = Calc.aggregate(ps, null);
-    const acts = S.plan.diagDays.flatMap((d) => d.activities);
-    const stepsDone = U.sum(ps, (p) => p.steps.filter(Boolean).length), stepsTot = ps.length * 8;
-    const todosDone = S.plan.todos.filter((t) => t.status === 'hecha').length;
-    const done = acts.filter((a) => a.done).length + stepsDone + todosDone, tot = acts.length + stepsTot + S.plan.todos.length;
-    const late = S.plan.phases.filter((ph) => { const d = Calc.phaseDates(ph); const p = Calc.phaseProgress(ph); return d.to && d.to < U.todayISO() && (p.pct === null || p.pct < 100); });
-    const od = Sol.overdue();
-    const hp = U.sum(S.plan.diagDays, (d) => d.plannedHours), hr = U.sum(S.plan.diagDays, (d) => d.realHours);
-    return '<div class="kpis">' +
-      kpi('Avance general', isN(pr.simple) ? fmt(pr.simple, 0) + ' %' : '—', { icon: 'check', foot: isN(pr.weighted) ? 'Ponderado por pérdidas FY26: ' + fmt(pr.weighted, 0) + ' %' + (pr.partial ? ' (' + pr.coverage + '/' + pr.n + ' con base)' : '') : 'Ponderado: requiere FY26' }) +
-      kpi('Minutos anuales de partida', ps.some((p) => isN(p.fy26)) ? fmt(U.sum(ps, (p) => p.fy26), 0) : '—', { icon: 'history', foot: 'FY26 · min/año', nav: 'tab:carga:fy26' }) +
-      kpi('Minutos semanales actuales', ag.mode === 'common' ? fmt(ag.A, 1) : '—', { icon: 'activity', foot: 'Ritmo oficial FY27 · min/sem' }) +
-      kpi('Reducción lograda', ag.red && isN(ag.red.pct) ? U.fmtPct(ag.red.pct) : '—', { icon: 'trendDown', cls: ag.red && ag.red.pct > 0 ? 'good' : ag.red && ag.red.pct < 0 ? 'bad' : '', foot: 'Pérdidas totales comparables' }) +
-      kpi('Actividades completadas', done + ' / ' + tot, { icon: 'check', foot: 'Diagnóstico + pasos + pendientes' }) +
-      kpi('Actividades pendientes', String(tot - done), { icon: 'clock', foot: 'por completar' }) +
-      kpi('Atrasos', String(late.length + od.length), { icon: 'alert', cls: late.length + od.length ? 'bad' : '', foot: late.length + ' fase(s) · ' + od.length + ' acción(es) vencida(s)' }) +
-      kpi('Horas planificadas / reales', fmt(hp, 0) + ' / ' + fmt(hr, 1), { icon: 'clock', foot: 'Diagnóstico' }) + '</div>' +
-      '<div class="grid2">' + chartCard('plan_phases', '', Charts.get('g_phases', { half: true })) + chartCard('plan_probprog', '', Charts.get('g_probprog', { half: true })) + '</div>';
-  }
+  /* ---------------- Resumen: estado del análisis de causa raíz (ver 13b-rca.js) ---------------- */
+  const resumen = () => UI.views.rcaResumen();
 
   /* ---------------- Diagnóstico ---------------- */
   function dayCard(d, compact) {
@@ -4495,7 +4491,7 @@ const Rca = (() => {
 /* ---------- Vistas ---------- */
 (() => {
   const esc = U.esc, ic = U.icon, isN = U.isNum, R = Rca;
-  const { btn, iconBtn, opts } = UI;
+  const { btn, iconBtn, opts, card } = UI;
   const st = UI.st;
   const t = (s) => String(s == null ? '' : s).trim();
   const txt = (s) => esc(t(s));
@@ -4809,6 +4805,82 @@ const Rca = (() => {
 
   UI.views.rca = view;
 
+  /* ---------- Resumen del Plan: estado de los 6 pasos y lo que falta hacer ---------- */
+  /** Estado de cada paso de un análisis: hecho / total, y qué falta (con enlace al paso). */
+  function status(a) {
+    const today = U.todayISO();
+    const cs = R.allFilled(a);
+    const withWhy = cs.filter((c) => R.hasWhys(a, c)), withRoot = cs.filter((c) => R.roots(a, c).length);
+    const rts = cs.flatMap((c) => R.roots(a, c).map((r) => ({ c, r, its: R.items(a, c.id, r.rk).filter(R.itemFilled) })));
+    const its = rts.flatMap((x) => x.its.map((i) => ({ c: x.c, r: x.r, x: i })));
+    const undecided = its.filter((i) => i.x.act !== 'SI' && i.x.act !== 'NO');
+    const unscored = its.filter((i) => !R.score(i.x));
+    const sel = R.selected(a);
+    const riskOk = sel.filter((s) => { const k = a.risk[s.x.id] || {}; return t(k.failure) && t(k.mitigation); });
+    const impl = a.impl.filter((x) => t(x.what));
+    const implOk = impl.filter((x) => t(x.who) && U.isISO(x.when));
+    const late = impl.filter((x) => U.isISO(x.when) && x.when < today);
+    const ctrl = a.control.filter((x) => t(x.what));
+    const ctrlOk = ctrl.filter((x) => t(x.who) && t(x.freq));
+    const st0 = (done, tot, any) => (tot > 0 && done >= tot ? 'ok' : any ? 'run' : 'todo');
+    const steps = [
+      { k: 'espina', v: cs.length + ' causa' + (cs.length === 1 ? '' : 's'), d: cs.filter((c) => c.ok).length + ' verificada(s) (OK)', s: !t(a.problem) && !cs.length ? 'todo' : cs.length && t(a.problem) ? 'ok' : 'run' },
+      { k: 'porques', v: withRoot.length + ' / ' + cs.length, d: 'causas con causa raíz', s: st0(withRoot.length, cs.length, withWhy.length) },
+      { k: 'msol', v: rts.filter((x) => x.its.length).length + ' / ' + rts.length, d: 'causas raíz con mejoras · ' + sel.length + ' elegida(s)', s: rts.length && rts.every((x) => x.its.length) && !undecided.length ? 'ok' : its.length ? 'run' : 'todo' },
+      { k: 'mriesgo', v: riskOk.length + ' / ' + sel.length, d: 'mejoras elegidas con riesgo analizado', s: st0(riskOk.length, sel.length, riskOk.length) },
+      { k: 'implementacion', v: implOk.length + ' / ' + impl.length, d: 'acciones con responsable y fecha' + (late.length ? ' · ' + late.length + ' con fecha pasada' : ''), s: st0(implOk.length, impl.length, impl.length) },
+      { k: 'control', v: ctrlOk.length + ' / ' + ctrl.length, d: 'controles con responsable y frecuencia', s: st0(ctrlOk.length, ctrl.length, ctrl.length) }
+    ];
+    // Lo que falta, en el orden de los pasos.
+    const todo = [];
+    const nm = (l, f) => l.slice(0, 3).map(f).map((x) => '“' + esc(x) + '”').join(', ') + (l.length > 3 ? ' y ' + (l.length - 3) + ' más' : '');
+    if (!t(a.problem)) todo.push(['espina', 'Escribir el problema (cabeza del pescado).']);
+    if (!cs.length) todo.push(['espina', 'Cargar las causas potenciales en las 6 espinas.']);
+    const noWhy = cs.filter((c) => !R.hasWhys(a, c)); if (noWhy.length) todo.push(['porques', noWhy.length + ' causa(s) sin 5 porqués: ' + nm(noWhy, (c) => c.text) + '.']);
+    const noRoot = withWhy.filter((c) => !R.roots(a, c).length); if (noRoot.length) todo.push(['porques', noRoot.length + ' análisis de porqués sin causa raíz: ' + nm(noRoot, (c) => c.text) + '.']);
+    const noSol = rts.filter((x) => !x.its.length); if (noSol.length) todo.push(['msol', noSol.length + ' causa(s) raíz sin mejoras: ' + nm(noSol, (x) => x.r.text) + '.']);
+    if (unscored.length) todo.push(['msol', unscored.length + ' mejora(s) sin ponderar por completo: ' + nm(unscored, (i) => i.x.what || i.r.text) + '.']);
+    if (undecided.length) todo.push(['msol', undecided.length + ' mejora(s) sin decidir SI/NO: ' + nm(undecided, (i) => i.x.what || i.r.text) + '.']);
+    const noRisk = sel.filter((s) => !riskOk.includes(s)); if (noRisk.length) todo.push(['mriesgo', noRisk.length + ' mejora(s) elegida(s) sin falla potencial o mitigación: ' + nm(noRisk, (s) => s.x.what) + '.']);
+    if (sel.length && !impl.length) todo.push(['implementacion', 'Armar el plan de implementación de las ' + sel.length + ' mejora(s) elegida(s).']);
+    const noWho = impl.filter((x) => !implOk.includes(x)); if (noWho.length) todo.push(['implementacion', noWho.length + ' acción(es) sin responsable o fecha: ' + nm(noWho, (x) => x.what) + '.']);
+    if (late.length) todo.push(['implementacion', late.length + ' acción(es) con fecha pasada: ' + nm(late, (x) => x.what + ' (' + U.fmtDate(x.when) + ')') + '. Revise si se cumplieron.']);
+    if (impl.length && !ctrl.length) todo.push(['control', 'Definir cómo se va a controlar que las mejoras se sostengan.']);
+    const noFreq = ctrl.filter((x) => !ctrlOk.includes(x)); if (noFreq.length) todo.push(['control', noFreq.length + ' control(es) sin responsable o frecuencia: ' + nm(noFreq, (x) => x.what) + '.']);
+    return { cs, rts, its, sel, impl, late, ctrl, steps, todo, done: steps.filter((x) => x.s === 'ok').length };
+  }
+  const STL = { ok: ['Completo', 'b-ok'], run: ['En curso', 'b-run'], todo: ['Sin empezar', ''] };
+  function resumen() {
+    const a = R.current();
+    if (!a) return view('espina');
+    const l = R.list(); const S0 = status(a); const today = U.todayISO();
+    const sel = l.length > 1 ? '<div class="rca-bar"><span class="fld-l">Análisis</span><select data-chg="rcaPick" aria-label="Elegir análisis">' + opts(l.map((x) => ({ id: x.id, name: x.name || 'Sin nombre' })), a.id) + '</select><span class="muted small">El resumen es del análisis elegido; abajo está la comparación de todos.</span></div>' : '';
+    const kpis = '<div class="kpis">' +
+      UI.kpi('Pasos completos', S0.done + ' / 6', { icon: 'check', cls: S0.done === 6 ? 'good' : '', foot: esc(a.name || 'Análisis') }) +
+      UI.kpi('Causas en la espina', String(S0.cs.length), { icon: 'fish', nav: 'tab:plan:espina', foot: S0.cs.filter((c) => c.ok).length + ' verificada(s)' }) +
+      UI.kpi('Causas raíz', String(S0.rts.length), { icon: 'list', nav: 'tab:plan:porques', foot: 'de los 5 porqués' }) +
+      UI.kpi('Mejoras elegidas', S0.sel.length + ' / ' + S0.its.length, { icon: 'bulb', nav: 'tab:plan:msol', foot: 'marcadas SI / propuestas' }) +
+      UI.kpi('Acciones de implementación', String(S0.impl.length), { icon: 'calendar', nav: 'tab:plan:implementacion', cls: S0.late.length ? 'bad' : '', foot: S0.late.length ? S0.late.length + ' con fecha pasada' : 'ninguna con fecha pasada' }) +
+      UI.kpi('Controles', String(S0.ctrl.length), { icon: 'check', nav: 'tab:plan:control', foot: 'en el plan de control' }) + '</div>';
+    const steps = '<div class="rs-steps">' + S0.steps.map((x, i) => '<button type="button" class="rs-step ' + x.s + '" data-nav="tab:plan:' + x.k + '"><span class="rs-n">' + (i + 1) + '</span><span class="rs-t"><strong>' + esc(R.STEPS[i][1]) + '</strong><em>' + esc(x.d) + '</em></span><span class="rs-v">' + esc(x.v) + '</span>' + UI.badge(STL[x.s][0], STL[x.s][1]) + '</button>').join('') + '</div>';
+    const todo = S0.todo.length ? '<ul class="rs-todo">' + S0.todo.map(([k, txt0]) => { const i = R.STEPS.findIndex((x) => x[0] === k); return '<li><button type="button" class="linklike" data-nav="tab:plan:' + k + '">Paso ' + (i + 1) + '</button><span>' + txt0 + '</span></li>'; }).join('') + '</ul>' : '<p class="muted">No falta nada: los 6 pasos están completos. Use “Presentar” para mostrarlo o descargarlo en PDF.</p>';
+    // Agenda de implementación (por fecha)
+    const ag = S0.impl.slice().sort((x, y) => (U.isISO(x.when) ? x.when : '9999') < (U.isISO(y.when) ? y.when : '9999') ? -1 : 1);
+    const agenda = ag.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fecha</th><th>Qué</th><th>Quién</th><th>Dónde</th><th>Estado</th></tr></thead><tbody>' + ag.map((x) => {
+      const has = U.isISO(x.when); const past = has && x.when < today; const soon = has && !past && x.when <= U.addDays(today, 14);
+      return '<tr><td class="num">' + (has ? U.fmtDate(x.when) : '—') + '</td><td>' + txt(x.what) + '</td><td>' + (txt(x.who) || '—') + '</td><td>' + (txt(x.where) || '—') + '</td><td>' + (past ? UI.badge('Fecha pasada', 'b-bad') : soon ? UI.badge(x.when === today ? 'Hoy' : 'Próximos 14 días', 'b-run') : has ? UI.badge('Programada', '') : UI.badge('Sin fecha', '')) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="muted">Todavía no hay acciones en el plan de implementación.</p>';
+    // Mejoras ordenadas por puntaje
+    const best = S0.its.slice().sort((x, y) => R.score(y.x) - R.score(x.x));
+    const mej = best.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mejora</th><th>Causa raíz</th><th class="num">Puntaje</th><th>Acción</th></tr></thead><tbody>' + best.map((i) => '<tr><td>' + (txt(i.x.what) || '—') + '</td><td>' + txt(i.r.text) + '</td><td class="num">' + (R.score(i.x) || '—') + '</td><td>' + (i.x.act === 'SI' ? UI.badge('SI', 'b-ok') : i.x.act === 'NO' ? UI.badge('NO', 'b-bad') : UI.badge('Sin decidir', 'b-run')) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted">Todavía no hay mejoras en la matriz de soluciones.</p>';
+    const all = l.length > 1 ? card('Todos los análisis', '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Análisis</th><th>Problema</th><th class="num">Pasos completos</th><th class="num">Causas</th><th class="num">Mejoras elegidas</th><th class="num">Acciones con fecha pasada</th></tr></thead><tbody>' + l.map((x) => { const s1 = status(x); return '<tr><td><button type="button" class="linklike" data-act="rcaPickId" data-id="' + x.id + '">' + esc(x.name || 'Sin nombre') + '</button></td><td>' + (txt(x.problem) || '—') + '</td><td class="num">' + s1.done + ' / 6</td><td class="num">' + s1.cs.length + '</td><td class="num">' + s1.sel.length + '</td><td class="num">' + s1.late.length + '</td></tr>'; }).join('') + '</tbody></table></div>', { icon: 'list' }) : '';
+    return sel + '<div class="rs-head"><h2>' + esc(a.name || 'Análisis de causa raíz') + '</h2>' + (t(a.problem) ? '<p>' + txt(a.problem) + '</p>' : '<p class="muted">Sin problema escrito todavía.</p>') + '</div>' + kpis +
+      card('Avance por paso', steps, { icon: 'activity', actions: btn('Presentar', 'rcaGoPresent', { icon: 'present', cls: 'sm' }) }) +
+      card('Qué falta hacer', todo, { icon: 'alert', sub: S0.todo.length ? S0.todo.length + ' pendiente(s)' : '' }) +
+      '<div class="grid2">' + card('Agenda de implementación', agenda, { icon: 'calendar' }) + card('Mejoras por puntaje', mej, { icon: 'bulb' }) + '</div>' + all;
+  }
+  UI.views.rcaResumen = resumen;
+  R.status = status;
+
   /* ---------- Acciones ---------- */
   const A = (el) => U.byId(R.list(), el.dataset.id);
   function exitFull() { document.body.classList.remove('rca-full'); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { /* nada */ } }
@@ -4845,6 +4917,8 @@ const Rca = (() => {
       S.rca = S.rca.filter((x) => x.id !== a.id); st.sel.rca = ''; App.commit('Análisis de causa raíz');
     },
     rcaCal: (el) => { const p = el.parentNode.querySelector('.xl-pick'); try { p.showPicker(); } catch (e) { p.focus(); p.click(); } },
+    rcaPickId: (el) => { st.sel.rca = el.dataset.id; st.sel.rcaPage = 0; UI.render(); },
+    rcaGoPresent: () => UI.nav('tab:plan:presentar'),
     rcaPick: (el) => { st.sel.rca = el.value; st.sel.rcaPage = 0; UI.render(); },
     rcaNew: (el) => {
       const a = A(el); if (!a) return; const d = el.dataset;
