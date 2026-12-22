@@ -765,10 +765,14 @@ textarea.xl-in { text-align: center; }
 /* Cinco porqués */
 .xq-wrap { margin-bottom: 14px; }
 .xq { min-width: 860px; }
+/* Bordes celda por celda (sin unir bordes): en Chrome/Edge de Windows las celdas con fondo
+   tapaban algunas líneas de la tabla. */
+table.xl.xq { border-collapse: separate; border-spacing: 0; border-top: 1px solid #000; border-left: 1px solid #000; }
+.xl.xq td, .xl.xq th { border: 0; border-right: 1px solid #000; border-bottom: 1px solid #000; }
 .xq-br { background: #FFFF00; font-size: 17px; }
 .xq-c { background: #fff; font-size: 15px; padding: 6px !important; }
 .xq-h { background: #5F497A; color: #fff; }
-.xq-w { background: #F2F2F2; position: relative; }
+.xq-w { background: #F2F2F2; }
 .xq-r { background: #fff; }
 .xl-sheet .xq-r .xl-in, .xq-r .xl-t { font-weight: 700; }
 .xq-add { display: block; margin: 0 auto 4px; border: 1px dashed #8A7AA6; background: #fff; color: #5F497A; border-radius: 4px; font-size: 11px; padding: 1px 6px; cursor: pointer; opacity: .45; }
@@ -834,16 +838,13 @@ body.rca-full .rca-stage { position: fixed; inset: 0; z-index: 9000; width: auto
 
 .fb-cell[style*="grid-row:1"] { align-self: end; }
 
-/* PDF de la presentación del Plan: una pantalla por hoja A4 horizontal, igual que en pantalla */
-.rp-pdf .rca-stage.rp-page { width: 297mm; height: 210mm; box-sizing: border-box; margin: 0; transform: none; border: 0; border-radius: 0; padding: 9mm 11mm; overflow: hidden; background: var(--bg); color: var(--ink); break-after: page; page-break-after: always; display: flex; flex-direction: column; }
-.rp-pdf .rca-stage.rp-page:last-child { break-after: auto; page-break-after: auto; }
-.rp-pdf .rp-body { flex: 1; min-height: 0; }
-.rp-pdf .hscroll { overflow: visible !important; }
+/* PDF de la presentación del Plan: hojas A4 horizontales en blanco, solo con las planillas */
+.rp-pdf .rp-page { width: 297mm; height: 210mm; box-sizing: border-box; margin: 0; padding: 10mm 10mm; overflow: hidden; background: #fff; color: #000; break-after: page; page-break-after: always; }
+.rp-pdf .rp-page:last-child { break-after: auto; page-break-after: auto; }
+.rp-pdf .xl-sheet { box-shadow: none; padding: 0; border-radius: 0; }
+.rp-pdf .hscroll { overflow: visible !important; padding-right: 0 !important; }
+.rp-pdf .xq-wrap { margin-bottom: 10px; }
 .rp-pdf, .rp-pdf * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-@media print {
-  body.printing #print-root .rp-pdf { margin: 0; }
-  body.printing #print-root .rp-pdf .rca-stage.rp-page { color: var(--ink) !important; }
-}
 
 </style>
 </head>
@@ -4708,23 +4709,37 @@ const Rca = (() => {
     const ps = pages(a);
     let p = Math.min(Math.max(0, st.sel.rcaPage || 0), ps.length - 1); st.sel.rcaPage = p;
     return '<section class="rca-stage" id="rca-stage">' + slide(a, ps, p) + '</section>' +
-      '<p class="note">Use las flechas ← → del teclado o los botones para avanzar paso por paso. En el paso 2 se muestra una causa por pantalla. Con el botón de impresora se descarga la presentación completa en PDF, una pantalla por hoja.</p>';
+      '<p class="note">Use las flechas ← → del teclado o los botones para avanzar paso por paso. En el paso 2 se muestra una causa por pantalla. Con el botón de impresora se descarga la presentación en PDF, en hojas blancas con las planillas, como los archivos originales.</p>';
   }
-  /** PDF de la presentación: cada pantalla en una hoja A4 horizontal, con el mismo aspecto que en pantalla.
-      Si el contenido no entra en la hoja, se achica (nunca se corta). */
+  /** PDF de la presentación: hojas A4 horizontales en blanco, solo con las planillas, como los archivos
+      originales. Los 5 porqués van juntos en la misma hoja mientras entren. Lo que no entra en una hoja
+      se achica (nunca se corta). */
   function pdf(a) {
-    const ps = pages(a);
-    const PW = 1123, PH = 794; // A4 horizontal en px (96 dpi)
-    const box = document.createElement('div'); box.className = 'rp-pdf rp-measure'; box.style.cssText = 'position:fixed;left:-30000px;top:0;width:' + PW + 'px';
-    box.innerHTML = ps.map((_, i) => '<section class="rca-stage rp-page">' + slide(a, ps, i, true) + '</section>').join('');
+    const PW = 1123; // A4 horizontal en px (96 dpi)
+    const box = document.createElement('div'); box.className = 'rp-pdf'; box.style.cssText = 'position:fixed;left:-30000px;top:0;width:' + PW + 'px';
     document.body.appendChild(box);
-    // Busca el tamaño más grande con el que la pantalla entra en la hoja (al achicar, el texto se reacomoda).
-    const fits = (sec, fit) => fit.getBoundingClientRect().bottom <= sec.getBoundingClientRect().bottom - 20 && fit.scrollWidth <= fit.clientWidth + 1;
+    const fits = (sec) => { const f = sec.firstChild; return f.getBoundingClientRect().bottom <= sec.getBoundingClientRect().bottom - 38 && f.scrollWidth <= f.clientWidth + 1; };
+    const addPage = (html) => { const sec = document.createElement('section'); sec.className = 'rp-page'; sec.innerHTML = '<div class="rp-fit">' + html + '</div>'; box.appendChild(sec); return sec; };
+    const sheet = (blocks) => '<div class="xl-sheet">' + blocks.join('') + '</div>';
+    R.STEPS.forEach((st0) => {
+      if (st0[0] === 'porques') {
+        const blocks = R.BR.flatMap((b) => R.filled(a, b.k).filter((c) => R.hasWhys(a, c)).map((c) => '<div class="hscroll xq-wrap">' + whyTable(a, c, true, { n: b.n }) + '</div>'));
+        let cur = [], sec = null;
+        blocks.forEach((bl) => {
+          const next = cur.concat([bl]);
+          if (sec) { sec.firstChild.innerHTML = sheet(next); if (fits(sec)) { cur = next; return; } sec.firstChild.innerHTML = sheet(cur); }
+          cur = [bl]; sec = addPage(sheet(cur));
+        });
+        return;
+      }
+      const html = VIEWS[st0[0]](a, true);
+      if (!html.startsWith('<div class="empty"')) addPage(html); // los pasos sin nada cargado no se imprimen
+    });
+    // Busca el tamaño más grande con el que cada hoja entra (al achicar, el texto se reacomoda).
     box.querySelectorAll('.rp-page').forEach((sec) => {
-      const fit = sec.querySelector('.rp-fit');
-      if (fits(sec, fit)) return;
+      const fit = sec.firstChild; if (fits(sec)) return;
       let lo = 0.25, hi = 1;
-      for (let k = 0; k < 9; k++) { const z = (lo + hi) / 2; fit.style.zoom = z; if (fits(sec, fit)) lo = z; else hi = z; }
+      for (let k = 0; k < 9; k++) { const z = (lo + hi) / 2; fit.style.zoom = z; if (fits(sec)) lo = z; else hi = z; }
       fit.style.zoom = lo.toFixed(3);
     });
     const html = box.innerHTML; box.remove();
