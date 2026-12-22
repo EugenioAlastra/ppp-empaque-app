@@ -882,6 +882,15 @@ body.rca-full .rca-stage { position: fixed; inset: 0; z-index: 9000; width: auto
 .badge.b-run { color: #E5BD40; border-color: rgba(229,189,64,.5); background: rgba(229,189,64,.1); }
 .badge.b-bad { color: #FF8A96; border-color: rgba(255,138,150,.5); background: rgba(255,138,150,.1); }
 
+/* Matriz de soluciones: bordes celda por celda (sin unir bordes), como en la tabla de porqués.
+   En Chrome/Edge de Windows, al imprimir, las celdas con fondo tapaban algunas líneas. */
+table.xl.xs { border-collapse: separate; border-spacing: 0; border-top: 0; border-left: 1px solid #000; }
+.xl.xs thead tr:first-child th:not(.xs-none) { border-top: 1px solid #000; }
+.xl.xs td, .xl.xs th { border: 0; border-right: 1px solid #000; border-bottom: 1px solid #000; }
+/* El rincón vacío de arriba a la izquierda queda sin bordes, como en la planilla. */
+.xl.xs th.xs-none { border: 0 !important; border-right: 1px solid #000 !important; border-bottom: 1px solid #000 !important; background: #fff; box-shadow: -1px 0 0 0 #fff; }
+.rp-body .xs-n, .rp-pdf .xs-n { position: static; }
+
 </style>
 </head>
 <body>
