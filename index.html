@@ -4536,8 +4536,10 @@ const Rca = (() => {
       bot.map((b, i) => '<div class="fb-cell" style="grid-column:' + (i + 1) + ';grid-row:3">' + fishBox(a, b, ro, nb) + '</div>').join('') +
       '<div class="fb-head" style="grid-column:4;grid-row:1 / 4"><div class="fb-ph">PROBLEMA</div><div class="fb-hd"><span>' + (t(a.problem) ? txt(a.problem) : '<em>Escriba el problema arriba</em>') + '</span></div></div></div>';
   }
-  function vEspina(a, ro) {
-    return '<div class="xl-sheet">' + formHead(a, ro) + resolutionHead(a, ro) + '<div class="hscroll" data-keep-scroll="fb">' + fishbone(a, ro) + '</div></div>' +
+  function vEspina(a, ro, o = {}) {
+    // En la presentación en pantalla se omite el encabezado del formulario (sí va en la planilla y en el PDF).
+    const head = ro && !o.pdf ? '' : formHead(a, ro) + resolutionHead(a, ro);
+    return '<div class="xl-sheet">' + head + '<div class="hscroll" data-keep-scroll="fb">' + fishbone(a, ro) + '</div></div>' +
       (ro ? '' : '<p class="note">Escriba la descripción del problema (va en la cabeza del pescado). En cada espina, una causa potencial por renglón: siempre queda un renglón libre para agregar otra. “OK” marca la causa verificada. Cada causa genera su propio análisis de 5 porqués en el paso 2.</p>' + importBlock(a));
   }
   function importBlock(a) {
@@ -4683,6 +4685,27 @@ const Rca = (() => {
   }
 
   /* ---------- Presentación paso a paso ---------- */
+  const whySheet = (a, list) => '<div class="xl-sheet">' + list.map((x) => '<div class="hscroll xq-wrap">' + whyTable(a, x.c, true, { n: x.bn }) + '</div>').join('') + '</div>';
+  /** Agrupa las causas de los 5 porqués en pantallas: tantas como entren en el alto de la presentación. */
+  function packWhys(a, cs) {
+    if (cs.length < 2) return cs.map((_, j) => [j]);
+    const stage = document.getElementById('rca-stage');
+    const full = document.body.classList.contains('rca-full');
+    const W = stage ? stage.clientWidth - 32 : Math.min(window.innerWidth - 32, 1680) - 32;
+    // Alto útil: pantalla menos encabezado, pasos y título de la presentación.
+    const H = Math.max(320, window.innerHeight - (full ? 210 : 230));
+    const box = document.createElement('div'); box.className = 'rp-body'; box.style.cssText = 'position:fixed;left:-30000px;top:0;width:' + W + 'px';
+    document.body.appendChild(box);
+    const out = []; let cur = [];
+    cs.forEach((_, j) => {
+      const next = cur.concat([j]);
+      box.innerHTML = whySheet(a, next.map((k) => cs[k]));
+      if (cur.length && box.scrollHeight > H) { out.push(cur); cur = [j]; } else cur = next;
+    });
+    if (cur.length) out.push(cur);
+    box.remove();
+    return out;
+  }
   function pages(a) {
     const out = [];
     R.STEPS.forEach((s, i) => {
@@ -4690,7 +4713,11 @@ const Rca = (() => {
         // Solo las causas con algún porqué escrito; las vacías no se presentan.
         const cs = R.BR.flatMap((b) => R.filled(a, b.k).filter((c) => R.hasWhys(a, c)).map((c) => ({ c, bn: b.n })));
         if (!cs.length) out.push({ step: i, html: () => UI.empty('Todavía no hay 5 porqués completados.', 'fish') });
-        cs.forEach((x, j) => out.push({ step: i, sub: 'Causa ' + (j + 1) + ' de ' + cs.length + ' · ' + x.bn, html: () => '<div class="xl-sheet"><div class="hscroll">' + whyTable(a, x.c, true, { n: x.bn }) + '</div></div>' }));
+        // Varias causas por pantalla mientras entren.
+        packWhys(a, cs).forEach((g) => {
+          const sub = g.length === cs.length ? '' : g.length === 1 ? 'Causa ' + (g[0] + 1) + ' de ' + cs.length + ' · ' + cs[g[0]].bn : 'Causas ' + (g[0] + 1) + ' a ' + (g[g.length - 1] + 1) + ' de ' + cs.length;
+          out.push({ step: i, sub, html: () => whySheet(a, g.map((j) => cs[j])) });
+        });
       } else out.push({ step: i, html: () => VIEWS[s[0]](a, true) });
     });
     return out;
@@ -4709,7 +4736,7 @@ const Rca = (() => {
     const ps = pages(a);
     let p = Math.min(Math.max(0, st.sel.rcaPage || 0), ps.length - 1); st.sel.rcaPage = p;
     return '<section class="rca-stage" id="rca-stage">' + slide(a, ps, p) + '</section>' +
-      '<p class="note">Use las flechas ← → del teclado o los botones para avanzar paso por paso. En el paso 2 se muestra una causa por pantalla. Con el botón de impresora se descarga la presentación en PDF, en hojas blancas con las planillas, como los archivos originales.</p>';
+      '<p class="note">Use las flechas ← → del teclado o los botones para avanzar paso por paso. En el paso 2 se muestran juntas las causas que entran en la pantalla. Con el botón de impresora se descarga la presentación en PDF, en hojas blancas con las planillas, como los archivos originales.</p>';
   }
   /** PDF de la presentación: hojas A4 horizontales en blanco, solo con las planillas, como los archivos
       originales. Los 5 porqués van juntos en la misma hoja mientras entren. Lo que no entra en una hoja
@@ -4732,7 +4759,7 @@ const Rca = (() => {
         });
         return;
       }
-      const html = VIEWS[st0[0]](a, true);
+      const html = VIEWS[st0[0]](a, true, { pdf: true });
       if (!html.startsWith('<div class="empty"')) addPage(html); // los pasos sin nada cargado no se imprimen
     });
     // Busca el tamaño más grande con el que cada hoja entra (al achicar, el texto se reacomoda).
