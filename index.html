@@ -891,6 +891,15 @@ table.xl.xs { border-collapse: separate; border-spacing: 0; border-top: 0; borde
 .xl.xs th.xs-none { border: 0 !important; border-right: 1px solid #000 !important; border-bottom: 1px solid #000 !important; background: #fff; box-shadow: -1px 0 0 0 #fff; }
 .rp-body .xs-n, .rp-pdf .xs-n { position: static; }
 
+/* Trabajo › Eventos registrados: filtros */
+.ev-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px 10px; margin-bottom: 8px; }
+.ev-filters .fld { margin: 0; } .ev-filters select, .ev-filters input { width: 100%; }
+.ev-fsum { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 10px; color: var(--ink2); font-size: 13px; }
+.ev-fsum strong { color: var(--ink); }
+.ev-date { position: relative; display: flex; align-items: center; } .ev-date input[type=text] { padding-right: 30px; }
+.ev-pick { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ev-cal { position: absolute; right: 4px; border: 0; background: transparent; color: var(--ink2); cursor: pointer; padding: 4px; display: inline-flex; } .ev-cal svg { width: 16px; height: 16px; } .ev-cal:hover { color: var(--acc, #3BA3F5); }
+
 </style>
 </head>
 <body>
@@ -5030,10 +5039,33 @@ const Rca = (() => {
       '<div class="grid2"><label class="fld"><span class="fld-l">Observaciones</span><input type="text" data-inp="evField" data-f="obs" data-fk="ev_o" value="' + esc(D.obs) + '"></label>' +
       '<label class="fld"><span class="fld-l">Originado por parada de (efecto registrado, opcional)</span><select data-chg="evField" data-f="cause" data-fk="ev_c">' + opts(S.machines.filter((x) => x.id !== m.id).map((x) => ({ id: x.id, name: x.name })).concat(S.lines.filter((l) => l.machineId !== m.id).map((l) => ({ id: l.id, name: Entities.lineName(l.id) }))), D.cause, { empty: '—' }) + '</select></label></div>' +
       '<div class="row-ctl">' + (editing ? btn('Guardar cambios', 'evSave', { icon: 'check', cls: 'primary big' }) + btn('Cancelar edición', 'evCancel', { cls: 'ghost big' }) + btn('Eliminar evento', 'evDelete', { icon: 'trash', cls: 'ghost danger-t big', data: { id: editing.id } }) : btn('Registrar evento', 'evSave', { icon: 'plus', cls: 'primary big' })) + '</div></form>';
-    const recent = S.events.slice().sort((a, b) => U.cmpStr(b.date + (b.time || ''), a.date + (a.time || '')) || U.cmpStr(b.id, a.id)).slice(0, st.sel.evAll ? 500 : 15);
+    // Filtros de la lista (solo de vista: no cambian datos).
+    const F = (st.sel.evF = st.sel.evF || {});
+    const fm = F.m ? Entities.machine(F.m) : null; if (F.m && !fm) F.m = '';
+    const pList = S.problems.filter((p) => (!F.m || p.machineId === F.m) && S.events.some((e) => e.problemId === p.id));
+    if (F.p && F.p !== '__none' && !pList.some((p) => p.id === F.p)) F.p = '';
+    const lList = (F.m ? Entities.linesOf(F.m) : S.lines).map((l) => ({ id: l.id, name: F.m ? l.name : Entities.lineName(l.id) })).concat([{ id: CFG.UNK_LINE, name: 'Sin identificar' }, { id: '__nl', name: 'Sin líneas marcadas' }]);
+    if (F.l && !lList.some((l) => l.id === F.l)) F.l = '';
+    const fil = S.events.filter((e) => (!F.from || e.date >= F.from) && (!F.to || e.date <= F.to) && (!F.m || e.machineId === F.m) &&
+      (!F.p || (F.p === '__none' ? !e.problemId : e.problemId === F.p)) && (!F.sc || (e.scope || 'maquina') === F.sc) &&
+      (!F.l || (F.l === '__nl' ? !e.lineIds.length : e.lineIds.includes(F.l))) && (!F.sh || String(e.shift) === F.sh));
+    const nF = ['from', 'to', 'm', 'p', 'sc', 'l', 'sh'].filter((k) => F[k]).length;
+    const sel = (k, label, list, empty) => '<label class="fld"><span class="fld-l">' + label + '</span><select data-chg="evFilter" data-k="' + k + '" aria-label="Filtrar por ' + label.toLowerCase() + '">' + opts(list, F[k] || '', { empty }) + '</select></label>';
+    // Fecha en formato argentino (dd/mm/aaaa) con botón de calendario.
+    const dmy = (k, label) => '<div class="fld"><span class="fld-l">' + label + '</span><div class="ev-date"><input type="text" inputmode="numeric" placeholder="dd/mm/aaaa" data-chg="evFilterD" data-k="' + k + '" value="' + (F[k] ? U.fmtDate(F[k]) : '') + '" aria-label="Fecha ' + label.toLowerCase() + ' (dd/mm/aaaa)">' +
+      '<input class="ev-pick" type="date" tabindex="-1" aria-hidden="true" data-chg="evFilter" data-k="' + k + '" value="' + esc(F[k] || '') + '"><button type="button" class="ev-cal" data-act="evCal" title="Elegir en el calendario" aria-label="Elegir en el calendario">' + ic('calendar') + '</button></div></div>';
+    const filters = '<div class="ev-filters">' +
+      dmy('from', 'Desde') + dmy('to', 'Hasta') +
+      sel('m', 'Máquina', Entities.machinesSorted(), 'Todas') +
+      sel('p', 'Problema', pList.map((p) => ({ id: p.id, name: (F.m ? '' : (Entities.machine(p.machineId) || {}).name + ' · ') + Entities.problemLabel(p) })).concat([{ id: '__none', name: 'Sin problema' }]), 'Todos') +
+      sel('sc', 'Alcance', [{ id: 'maquina', name: 'Máquina' }, { id: 'linea', name: 'Línea' }], 'Todos') +
+      sel('l', 'Línea', lList, 'Todas') +
+      sel('sh', 'Turno', CFG.SHIFTS.map((x) => ({ id: String(x), name: 'Turno ' + x })), 'Todos') +
+      '</div><div class="ev-fsum"><span>' + (nF ? '<strong>' + fil.length + '</strong> de ' + S.events.length + ' eventos · ' : '<strong>' + fil.length + '</strong> eventos · ') + fmt(U.sum(fil, (e) => (isN(e.minutes) ? e.minutes : 0)), 0) + ' min de parada (duración de los eventos)</span>' + (nF ? btn('Limpiar filtros (' + nF + ')', 'evFClear', { icon: 'x', cls: 'sm ghost' }) : '') + '</div>';
+    const recent = fil.slice().sort((a, b) => U.cmpStr(b.date + (b.time || ''), a.date + (a.time || '')) || U.cmpStr(b.id, a.id)).slice(0, st.sel.evAll ? 500 : 15);
     const rows = recent.map((e) => '<tr class="' + (e.id === st.sel.editEvent ? 'sel' : '') + '"><td>' + U.fmtDate(e.date) + ' ' + esc(e.time || '') + '</td><td>' + UI.dot(Entities.machineColor(e.machineId)) + esc((Entities.machine(e.machineId) || {}).name) + '</td><td>' + (e.problemId ? '<button type="button" class="linklike" data-nav="problem:' + e.problemId + '">' + esc(Entities.problemLabel(Entities.problem(e.problemId))) + '</button>' : '<em class="muted">sin problema</em>') + '</td><td>' + (e.scope === 'linea' ? 'Línea' : 'Máquina') + '</td><td>' + esc(e.lineIds.map((l) => Entities.lineName(l).split(' · ').pop()).join(', ') || '—') + '</td><td class="num">' + fmt(e.minutes, 0) + '</td><td>' + esc(e.shift) + '</td><td>' + esc(e.obs) + '</td><td>' + iconBtn('edit', 'evEdit', 'Editar', { id: e.id }) + '</td></tr>').join('');
     return card(editing ? 'Editar evento de parada' : 'Registrar evento de parada', form, { icon: 'plus', cls: 'field-card' }) +
-      card('Eventos registrados (' + S.events.length + ')', rows ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fecha</th><th>Máquina</th><th>Problema</th><th>Alcance</th><th>Líneas</th><th class="num">Min</th><th>Turno</th><th>Obs.</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' + (S.events.length > 15 ? btn(st.sel.evAll ? 'Ver menos' : 'Ver todos', 'evAll', { cls: 'sm link' }) : '') : UI.empty('Sin eventos registrados.'), { icon: 'list' });
+      card('Eventos registrados (' + (nF ? fil.length + ' de ' : '') + S.events.length + ')', !S.events.length ? UI.empty('Sin eventos registrados.') : filters + (rows ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fecha</th><th>Máquina</th><th>Problema</th><th>Alcance</th><th>Líneas</th><th class="num">Min</th><th>Turno</th><th>Obs.</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' + (fil.length > 15 ? btn(st.sel.evAll ? 'Ver menos' : 'Ver todos (' + fil.length + ')', 'evAll', { cls: 'sm link' }) : '') : UI.empty('Ningún evento cumple los filtros elegidos.')), { icon: 'list', id: 'ev-list' });
   }
 
   function sesiones() {
@@ -5124,6 +5156,18 @@ const Rca = (() => {
     evEdit: (el) => { st.sel.editEvent = el.dataset.id; st.evEditDraft = null; UI.render(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
     evCancel: () => { st.sel.editEvent = null; st.evEditDraft = null; UI.render(); },
     evDelete: async (el) => { if (!(await UI.confirm('¿Eliminar este evento? Se actualizarán todas las agregaciones.', { danger: true }))) return; S.events = S.events.filter((e) => e.id !== el.dataset.id); st.sel.editEvent = null; st.evEditDraft = null; App.commit('Evento'); UI.toast('Evento eliminado.', 'ok'); },
+    evFilter: (el) => { const F = (st.sel.evF = st.sel.evF || {}); F[el.dataset.k] = el.value; if (el.dataset.k === 'm') { F.p = ''; F.l = ''; } UI.render(); },
+    evFilterD: (el) => {
+      const v = el.value.trim(); const F = (st.sel.evF = st.sel.evF || {});
+      if (!v) { F[el.dataset.k] = ''; UI.render(); return; }
+      const m = v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})$/);
+      const y = m ? (m[3].length === 2 ? 2000 + +m[3] : +m[3]) : 0;
+      const iso = m ? y + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[1]).padStart(2, '0') : '';
+      if (!m || !U.isISO(iso) || U.fmtDate(iso) !== String(m[1]).padStart(2, '0') + '/' + String(m[2]).padStart(2, '0') + '/' + y) { UI.toast('Fecha no válida: escríbala como dd/mm/aaaa (por ejemplo, 22/12/2026).', 'error'); el.classList.add('invalid'); return; }
+      F[el.dataset.k] = iso; UI.render();
+    },
+    evCal: (el) => { const p = el.parentNode.querySelector('.ev-pick'); try { p.showPicker(); } catch (e) { p.focus(); p.click(); } },
+    evFClear: () => { st.sel.evF = {}; UI.render(); },
     evAll: () => { st.sel.evAll = !st.sel.evAll; UI.render(); },
     addSession: () => { S.sessions.push({ id: U.uid('ss'), machineId: (UI.fMachines()[0] || Entities.machinesSorted()[0]).id, date: U.todayISO(), shift: 1, from: '', to: '', hours: null, notes: '' }); App.commit('Sesión'); },
     delSession: async (el) => { if (!(await UI.confirm('¿Eliminar esta sesión de observación?', { danger: true }))) return; S.sessions = S.sessions.filter((s) => s.id !== el.dataset.id); App.commit('Sesión'); },
